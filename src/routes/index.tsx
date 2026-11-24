@@ -1,23 +1,223 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { Building2, Check, Clock, MapPin, ShieldCheck } from "lucide-react";
+import { LeadForm } from "@/components/LeadForm";
+import { SavingsCalculator } from "@/components/SavingsCalculator";
+import { FaqSection } from "@/components/FaqSection";
+import { calculateEstimatedKwh, type CalculatorState } from "@/lib/calculator";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const PAGE_TITLE = "Aislamiento de buhardillas financiado con CAE | Termosol Iberia";
+const PAGE_DESCRIPTION =
+  "Insuflamos aislamiento en buhardillas y desvanes no habitables de viviendas unifamiliares en zonas climáticas C, D y E. Financiado con Certificados de Ahorro Energético (CAE).";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: PAGE_TITLE },
+      { name: "description", content: PAGE_DESCRIPTION },
+      { property: "og:title", content: PAGE_TITLE },
+      { property: "og:description", content: PAGE_DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const HERO_CHECKS = [
+  "Sin obras dentro de casa",
+  "Instalación en 1 día",
+  "Precio final cerrado por escrito",
+];
+
+const TRUST_ITEMS = [
+  { icon: Building2, text: "Empresa inscrita en el REA — Nº [Nº REA]" },
+  { icon: ShieldCheck, text: "Ahorro verificado por verificador acreditado ENAC" },
+  { icon: Clock, text: "1 día de instalación, sin escombros ni mudanzas" },
+  { icon: MapPin, text: "Zonas climáticas C, D y E — Castilla y León, Castilla-La Mancha, Aragón…" },
+];
+
+const STEPS = [
+  {
+    num: "1",
+    title: "Estudio gratuito",
+    body: "Comprobamos tu zona climática, el año de construcción (catastro) y el acceso a la buhardilla.",
+  },
+  {
+    num: "2",
+    title: "Presupuesto cerrado",
+    body: "Te damos por escrito el precio de la obra, el valor CAE que se descuenta y lo que pagas tú. Sin sorpresas.",
+  },
+  {
+    num: "3",
+    title: "Instalación en 1 día",
+    body: "Insuflamos lana mineral o celulosa con el espesor que exige el CTE para tu zona. Fotos antes y después.",
+  },
+  {
+    num: "4",
+    title: "Ahorras desde el primer invierno",
+    body: "Gestionamos la verificación y la emisión de los CAE. Tú notas la casa más templada y la factura más baja.",
+  },
+];
+
+const TRANSPARENCY_CARDS = [
+  {
+    title: "Precio final antes de firmar",
+    body: "El importe que pagas queda fijado en el contrato. Si el ahorro certificado resulta menor, la diferencia es asunto nuestro, no tuyo.",
+  },
+  {
+    title: "No somos «el Gobierno»",
+    body: "Somos una empresa privada. La obra se financia con CAE, un mecanismo estatal en el que las energéticas compran el ahorro que generas.",
+  },
+  {
+    title: "Te explicamos la fiscalidad",
+    body: "El valor de los CAE puede tener efectos en tu declaración de la renta. Te lo detallamos por escrito con el presupuesto.",
+  },
+];
+
 function Index() {
+  const [calculatorState, setCalculatorState] = useState<CalculatorState>({
+    zone: "E",
+    yearBand: "pre1978",
+    surface: 100,
+    kwh: calculateEstimatedKwh("E", "pre1978", 100),
+    interacted: false,
+  });
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main>
+      <section className="bg-navy py-14 text-navy-foreground sm:py-20">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-start lg:gap-12 lg:px-8">
+          <div className="lg:col-span-7">
+            <p className="inline-block rounded-full border border-navy-foreground/20 px-3.5 py-1 text-xs font-medium tracking-wide text-navy-foreground/90">
+              Sistema CAE · Real Decreto 36/2023
+            </p>
+            <h1 className="mt-5 text-4xl font-bold leading-tight sm:text-5xl">
+              Aísla tu buhardilla en un día y deja de calentar el tejado.
+            </h1>
+            <p className="mt-5 text-base leading-relaxed text-navy-foreground/85 sm:text-lg">
+              Insuflamos aislamiento en buhardillas y desvanes no habitables de viviendas
+              unifamiliares en zonas climáticas C, D y E. El valor de los Certificados de Ahorro
+              Energético (CAE) financia gran parte o la totalidad de la obra, y te lo confirmamos
+              por escrito antes de empezar.
+            </p>
+
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a
+                href="#contacto"
+                className="inline-flex items-center justify-center rounded-md bg-amber px-5 py-3 text-sm font-semibold text-amber-foreground transition-opacity hover:opacity-90"
+              >
+                Ver si mi casa es elegible
+              </a>
+              <a
+                href="#calculadora"
+                className="inline-flex items-center justify-center rounded-md border border-navy-foreground/35 px-5 py-3 text-sm font-semibold text-navy-foreground transition-colors hover:bg-navy-foreground/10"
+              >
+                Calcular mi ahorro
+              </a>
+            </div>
+
+            <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {HERO_CHECKS.map((item) => (
+                <li key={item} className="flex items-center gap-2 text-sm text-navy-foreground/90">
+                  <Check className="h-4 w-4 shrink-0 text-amber" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-5">
+            <LeadForm calculatorState={calculatorState} />
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-surface-soft py-8">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+          {TRUST_ITEMS.map(({ icon: Icon, text }) => (
+            <div key={text} className="flex items-start gap-3">
+              <Icon className="mt-0.5 h-5 w-5 shrink-0 text-navy" aria-hidden="true" />
+              <p className="text-sm font-medium leading-snug text-foreground">{text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="como-funciona" className="scroll-mt-20 bg-background py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+              Cómo funciona
+            </p>
+            <h2 className="mt-2 text-3xl font-bold text-foreground sm:text-4xl">
+              Cuatro pasos, y tú solo abres la puerta.
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+              Nos ocupamos de todo el expediente CAE: certificado energético, instalación, fotos,
+              verificación y cesión del ahorro al sujeto delegado.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {STEPS.map((step) => (
+              <div
+                key={step.num}
+                className="rounded-xl border border-border bg-card p-6"
+              >
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-navy font-display text-sm font-bold text-navy-foreground">
+                  {step.num}
+                </span>
+                <h3 className="mt-4 text-lg font-bold text-foreground">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <SavingsCalculator state={calculatorState} onChange={setCalculatorState} />
+
+      <section id="transparencia" className="scroll-mt-20 bg-background py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+              Sin letra pequeña
+            </p>
+            <h2 className="mt-2 text-3xl font-bold text-foreground sm:text-4xl">
+              Has visto anuncios de «aislamiento por 1 €». Así trabajamos nosotros.
+            </h2>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {TRANSPARENCY_CARDS.map((card) => (
+              <div
+                key={card.title}
+                className="rounded-xl border border-border bg-card p-6"
+              >
+                <h3 className="text-lg font-bold text-foreground">{card.title}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{card.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <FaqSection />
+
+      <section className="bg-amber py-14 text-amber-foreground sm:py-16">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
+          <h2 className="text-2xl font-bold sm:text-3xl">
+            Este invierno, que el calor se quede en casa.
+          </h2>
+          <a
+            href="#contacto"
+            className="inline-flex shrink-0 items-center justify-center rounded-md bg-navy px-6 py-3 text-sm font-semibold text-navy-foreground transition-opacity hover:opacity-90"
+          >
+            Comprobar mi vivienda gratis
+          </a>
+        </div>
+      </section>
+    </main>
   );
 }

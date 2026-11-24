@@ -1,0 +1,49 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+
+export const Route = createFileRoute("/privacidad")({
+  head: () => ({
+    meta: [
+      { title: "Política de privacidad | Termosol Iberia S.L." },
+      { name: "description", content: "Información sobre protección de datos (RGPD y LOPDGDD) de Termosol Iberia S.L." },
+      { property: "og:title", content: "Política de privacidad | Termosol Iberia S.L." },
+      { property: "og:description", content: "Información sobre protección de datos (RGPD y LOPDGDD) de Termosol Iberia S.L." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: PrivacidadPage,
+});
+
+function PrivacidadPage() {
+  return (
+    <main className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
+      <Link to="/" className="text-sm font-medium text-muted-foreground hover:text-foreground">
+        ← Volver a la página principal
+      </Link>
+      <h1 className="mt-4 text-3xl font-bold text-foreground">Política de privacidad</h1>
+      <div className="mt-6 space-y-5 text-sm leading-relaxed text-muted-foreground">
+        <p>
+          De conformidad con el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD),
+          te informamos sobre el tratamiento de tus datos personales:
+        </p>
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>Responsable: Termosol Iberia S.L. (CIF [CIF], [Dirección], [Email]).</li>
+          <li>
+            Finalidad: atender tu solicitud de estudio de elegibilidad CAE y contactar contigo por
+            teléfono para preparar un presupuesto sin compromiso.
+          </li>
+          <li>Legitimación: consentimiento expreso del interesado (art. 6.1.a RGPD).</li>
+          <li>
+            Conservación: durante el tiempo necesario para atender la solicitud y cumplir las
+            obligaciones legales aplicables.
+          </li>
+          <li>
+            Derechos: puedes ejercer tus derechos de acceso, rectificación, supresión, oposición,
+            limitación y portabilidad escribiendo a [Email]. También puedes reclamar ante la AEPD
+            (www.aepd.es).
+          </li>
+        </ul>
+      </div>
+    </main>
+  );
+}

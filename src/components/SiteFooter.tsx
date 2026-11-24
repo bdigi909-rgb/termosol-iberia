@@ -1,0 +1,54 @@
+import { Link } from "@tanstack/react-router";
+import { openCookieSettings } from "@/components/CookieBanner";
+
+export function SiteFooter() {
+  return (
+    <footer className="bg-navy text-navy-foreground">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
+        <div className="space-y-2">
+          <p className="font-display text-lg font-bold">Termosol Iberia S.L.</p>
+          <p className="text-sm text-navy-foreground/80">CIF [CIF] · [Dirección]</p>
+          <p className="text-sm text-navy-foreground/80">
+            Empresa instaladora inscrita en el REA nº [Nº REA]
+          </p>
+        </div>
+
+        <div className="space-y-2">
+          <p className="text-sm font-semibold">Contacto</p>
+          <p className="text-sm text-navy-foreground/80">Teléfono: [Teléfono]</p>
+          <p className="text-sm text-navy-foreground/80">Email: [Email]</p>
+        </div>
+
+        <div className="space-y-2">
+          <p className="text-sm font-semibold">Legal</p>
+          <ul className="space-y-1.5 text-sm text-navy-foreground/80">
+            <li>
+              <Link to="/aviso-legal" className="hover:text-navy-foreground hover:underline">
+                Aviso legal
+              </Link>
+            </li>
+            <li>
+              <Link to="/privacidad" className="hover:text-navy-foreground hover:underline">
+                Política de privacidad
+              </Link>
+            </li>
+            <li>
+              <Link to="/cookies" className="hover:text-navy-foreground hover:underline">
+                Cookies
+              </Link>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={openCookieSettings}
+                className="text-left hover:text-navy-foreground hover:underline"
+              >
+                Configuración de cookies
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  );
+}
