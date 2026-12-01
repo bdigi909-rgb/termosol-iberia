@@ -1,12 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { openCookieSettings } from "@/components/CookieBanner";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export function SiteFooter() {
   return (
     <footer className="bg-navy text-navy-foreground">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
         <div className="space-y-2">
-          <p className="font-display text-lg font-bold">Termosol Iberia S.L.</p>
+          <Link to="/" className="inline-block max-w-full">
+            <BrandLogo footer />
+          </Link>
           <p className="text-sm text-navy-foreground/80">CIF [CIF] · [Dirección]</p>
           <p className="text-sm text-navy-foreground/80">
             Empresa instaladora inscrita en el REA nº [Nº REA]

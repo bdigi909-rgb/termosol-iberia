@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Home, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
+import { Button } from "@/components/ui/button";
 
 const NAV_LINKS = [
   { href: "/#como-funciona", label: "Cómo funciona" },
@@ -15,9 +17,8 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold text-foreground">
-          <Home className="h-5 w-5 text-navy" aria-hidden="true" />
-          <span>Termosol Iberia</span>
+        <Link to="/" className="flex min-w-0 max-w-64 items-center">
+          <BrandLogo />
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex" aria-label="Navegación principal">
@@ -38,7 +39,8 @@ export function SiteHeader() {
           </a>
         </nav>
 
-        <button
+        <Button
+          variant="ghost"
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
@@ -46,7 +48,7 @@ export function SiteHeader() {
           className="inline-flex items-center justify-center rounded-md p-2 text-foreground hover:bg-surface-soft md:hidden"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        </Button>
       </div>
 
       {open && (

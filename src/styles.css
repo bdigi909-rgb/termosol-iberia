@@ -85,30 +85,30 @@
 :root {
   --radius: 0.5rem;
   --background: oklch(1 0 0);
-  --foreground: oklch(0.258 0.036 207.5);
+  --foreground: oklch(0.31360482 0.06961933 152.33549212);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.258 0.036 207.5);
+  --card-foreground: oklch(0.31360482 0.06961933 152.33549212);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.258 0.036 207.5);
-  --primary: oklch(0.258 0.036 207.5);
+  --popover-foreground: oklch(0.31360482 0.06961933 152.33549212);
+  --primary: oklch(0.31360482 0.06961933 152.33549212);
   --primary-foreground: oklch(0.99 0.002 186);
-  --secondary: oklch(0.958 0.008 186);
-  --secondary-foreground: oklch(0.258 0.036 207.5);
-  --muted: oklch(0.971 0.005 186);
-  --muted-foreground: oklch(0.472 0.025 206);
-  --accent: oklch(0.755 0.145 73.5);
-  --accent-foreground: oklch(0.258 0.036 207.5);
+  --secondary: oklch(0.96717484 0.01420204 148.7810921);
+  --secondary-foreground: oklch(0.31360482 0.06961933 152.33549212);
+  --muted: oklch(0.975939 0.0101202 145.4973943);
+  --muted-foreground: oklch(0.46221036 0.0437276 152.80303824);
+  --accent: oklch(0.76083893 0.15493145 81.00611726);
+  --accent-foreground: oklch(0.31360482 0.06961933 152.33549212);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.99 0.002 186);
-  --border: oklch(0.898 0.012 186);
-  --input: oklch(0.865 0.015 186);
-  --ring: oklch(0.755 0.145 73.5);
-  --navy: oklch(0.258 0.036 207.5);
+  --border: oklch(0.91237286 0.02438124 151.16247581);
+  --input: oklch(0.91237286 0.02438124 151.16247581);
+  --ring: oklch(0.76083893 0.15493145 81.00611726);
+  --navy: oklch(0.31360482 0.06961933 152.33549212);
   --navy-foreground: oklch(0.985 0.004 186);
-  --amber: oklch(0.755 0.145 73.5);
-  --amber-foreground: oklch(0.258 0.036 207.5);
-  --surface-soft: oklch(0.958 0.008 186);
-  --surface-alt: oklch(0.971 0.005 186);
+  --amber: oklch(0.76083893 0.15493145 81.00611726);
+  --amber-foreground: oklch(0.31360482 0.06961933 152.33549212);
+  --surface-soft: oklch(0.96717484 0.01420204 148.7810921);
+  --surface-alt: oklch(0.975939 0.0101202 145.4973943);
   --whatsapp: oklch(0.625 0.165 149);
   --whatsapp-foreground: oklch(1 0 0);
   --chart-1: oklch(0.646 0.222 41.116);
@@ -182,6 +182,6 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
 }

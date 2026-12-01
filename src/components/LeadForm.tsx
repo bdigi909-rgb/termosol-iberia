@@ -1,91 +1,73 @@
-import { useState } from "react";
-import { useForm, type FieldErrors } from "react-hook-form";
+import { useEffect, useRef, useState } from "react";
+import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "@tanstack/react-router";
-import { CheckCircle2 } from "lucide-react";
-import { z } from "zod";
+import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import type { TablesInsert } from "@/integrations/supabase/types";
+import { Button } from "@/components/ui/button";
 import type { CalculatorState } from "@/lib/calculator";
+import {
+  calculatorYearAnswer,
+  LEAD_QUESTIONS,
+  leadPayload,
+  leadSchema,
+  type LeadFormValues,
+} from "@/lib/lead";
 
-const SPANISH_PHONE_REGEX = /^(?:(?:\+|00)34[\s.-]?)?[6789](?:[\s.-]?\d){8}$/;
-const SPANISH_POSTAL_REGEX = /^(?:0[1-9]|[1-4]\d|5[0-2])\d{3}$/;
-
-export const leadSchema = z.object({
-  nombre: z.string().trim().min(2, "Introduce tu nombre.").max(100, "Máximo 100 caracteres."),
-  telefono: z
-    .string()
-    .trim()
-    .refine((val) => SPANISH_PHONE_REGEX.test(val), "Introduce un teléfono español válido (9 dígitos)."),
-  codigo_postal: z
-    .string()
-    .trim()
-    .refine((val) => SPANISH_POSTAL_REGEX.test(val), "Introduce un código postal válido de 5 dígitos."),
-  tipo_vivienda: z.enum(["Casa unifamiliar", "Adosado", "Otro"]),
-  tiene_buhardilla: z.boolean(),
-  consentimiento: z.boolean().refine((val) => val === true, "Debes aceptar la política de privacidad."),
-});
-
-type LeadFormValues = z.infer<typeof leadSchema>;
-
-function zodFormResolver(values: LeadFormValues) {
-  const parsed = leadSchema.safeParse(values);
-  if (parsed.success) {
-    return { values: parsed.data, errors: {} };
-  }
-  const errors: FieldErrors<LeadFormValues> = {};
-  for (const issue of parsed.error.issues) {
-    const field = issue.path[0] as keyof LeadFormValues | undefined;
-    if (field && !errors[field]) {
-      errors[field] = { type: "validation", message: issue.message };
-    }
-  }
-  return { values: {}, errors };
-}
+export { leadSchema } from "@/lib/lead";
 
 export function LeadForm({ calculatorState }: { calculatorState: CalculatorState }) {
+  const [step, setStep] = useState<1 | 2>(1);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-
+  const progressRef = useRef<HTMLParagraphElement>(null);
   const {
     register,
+    control,
     handleSubmit,
+    trigger,
+    setValue,
+    getFieldState,
     formState: { errors, isSubmitting },
   } = useForm<LeadFormValues>({
-    resolver: zodFormResolver,
-    defaultValues: {
-      nombre: "",
-      telefono: "",
-      codigo_postal: "",
-      tipo_vivienda: "Casa unifamiliar",
-      tiene_buhardilla: true,
-      consentimiento: false,
-    },
+    resolver: zodResolver(leadSchema),
+    defaultValues: { nombre: "", telefono: "", codigo_postal: "", consentimiento: false },
   });
+
+  useEffect(() => {
+    const answer = calculatorYearAnswer(calculatorState);
+    if (answer && !getFieldState("anio_construccion").isDirty) {
+      setValue("anio_construccion", answer, { shouldValidate: false });
+    }
+  }, [calculatorState.interacted, calculatorState.yearBand, getFieldState, setValue]);
+
+  const continueForm = async () => {
+    if (await trigger(["nombre", "telefono", "codigo_postal"], { shouldFocus: true })) {
+      setStep(2);
+      requestAnimationFrame(() => progressRef.current?.focus());
+    }
+  };
 
   const onSubmit = async (data: LeadFormValues) => {
     setSubmitError(null);
-    const { error } = await supabase.from("leads").insert({
-      nombre: data.nombre,
-      telefono: data.telefono,
-      codigo_postal: data.codigo_postal,
-      tipo_vivienda: data.tipo_vivienda,
-      tiene_buhardilla: data.tiene_buhardilla,
-      zona_estimada: calculatorState.interacted ? calculatorState.zone : null,
-      superficie: calculatorState.interacted ? calculatorState.surface : null,
-      kwh_estimado: calculatorState.interacted ? calculatorState.kwh : null,
-      source: "landing",
-    });
-
-    if (error) {
+    try {
+      // Keep the complete validated payload while generated types await the pending migration.
+      const { error } = await supabase
+        .from("leads")
+        .insert<TablesInsert<"leads">>(leadPayload(data, calculatorState));
+      if (error) throw error;
+      setSubmitted(true);
+      requestAnimationFrame(() => progressRef.current?.focus());
+    } catch {
       setSubmitError("No hemos podido enviar tu solicitud. Inténtalo de nuevo en unos momentos.");
-      return;
     }
-    setSubmitted(true);
   };
 
   return (
     <div
       id="contacto"
-      className="scroll-mt-24 rounded-xl bg-card p-6 text-card-foreground shadow-sm sm:p-8"
+      className="scroll-mt-24 rounded-lg bg-card p-6 text-card-foreground shadow-sm sm:p-8"
     >
       <h2 className="text-xl font-bold text-foreground sm:text-2xl">
         Comprueba tu vivienda en 2 minutos
@@ -93,130 +75,243 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
       <p className="mt-1.5 text-sm text-muted-foreground">
         Te llamamos para confirmar si cumples los requisitos. Sin compromiso.
       </p>
-
+      <p
+        ref={progressRef}
+        tabIndex={-1}
+        aria-live="polite"
+        className="mt-5 text-sm font-semibold text-navy focus:outline-none"
+      >
+        {submitted ? "Solicitud enviada" : `Paso ${step} de 2`}
+      </p>
+      {!submitted && (
+        <div className="mt-2 grid grid-cols-2 gap-2" aria-hidden="true">
+          <span className="h-1 rounded-full bg-amber" />
+          <span className={`h-1 rounded-full ${step === 2 ? "bg-amber" : "bg-border"}`} />
+        </div>
+      )}
       {submitted ? (
-        <div className="mt-6 flex items-start gap-3 rounded-lg bg-surface-soft p-4 text-foreground">
+        <div
+          className="mt-6 flex items-start gap-3 rounded-lg bg-surface-soft p-4 text-foreground"
+          role="status"
+        >
           <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-navy" />
           <p className="text-sm font-medium leading-relaxed">
             ¡Gracias! Te llamaremos en menos de 24 h laborables.
           </p>
         </div>
       ) : (
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-5 space-y-4">
-          <div>
-            <label htmlFor="nombre" className="block text-sm font-medium text-foreground">
-              Nombre *
-            </label>
-            <input
-              id="nombre"
-              type="text"
-              autoComplete="name"
-              {...register("nombre")}
-              className="mt-1 block w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm text-foreground focus:border-navy focus:outline-none focus:ring-2 focus:ring-ring"
-            />
-            {errors.nombre && (
-              <p className="mt-1 text-xs text-destructive">{errors.nombre.message}</p>
-            )}
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label htmlFor="telefono" className="block text-sm font-medium text-foreground">
-                Teléfono *
-              </label>
-              <input
-                id="telefono"
-                type="tel"
-                autoComplete="tel"
-                placeholder="600 000 000"
-                {...register("telefono")}
-                className="mt-1 block w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm text-foreground focus:border-navy focus:outline-none focus:ring-2 focus:ring-ring"
-              />
-              {errors.telefono && (
-                <p className="mt-1 text-xs text-destructive">{errors.telefono.message}</p>
+        <form
+          onSubmit={(event) => {
+            if (step === 1) {
+              event.preventDefault();
+              void continueForm();
+            } else {
+              void handleSubmit(onSubmit)(event);
+            }
+          }}
+          noValidate
+          className="mt-5 space-y-5"
+        >
+          {step === 1 ? (
+            <>
+              {(
+                [
+                  { name: "nombre", label: "Nombre completo", type: "text", autoComplete: "name" },
+                  {
+                    name: "telefono",
+                    label: "Teléfono",
+                    type: "tel",
+                    autoComplete: "tel",
+                    placeholder: "600 000 000",
+                  },
+                  {
+                    name: "codigo_postal",
+                    label: "Código postal",
+                    type: "text",
+                    autoComplete: "postal-code",
+                    placeholder: "47001",
+                  },
+                ] as const
+              ).map((item) => (
+                <div key={item.name}>
+                  <label htmlFor={item.name} className="block text-sm font-medium text-foreground">
+                    {item.label} *
+                  </label>
+                  <input
+                    id={item.name}
+                    type={item.type}
+                    autoComplete={item.autoComplete}
+                    placeholder={"placeholder" in item ? item.placeholder : undefined}
+                    inputMode={item.name === "codigo_postal" ? "numeric" : undefined}
+                    maxLength={item.name === "codigo_postal" ? 5 : undefined}
+                    required
+                    aria-invalid={!!errors[item.name]}
+                    aria-describedby={errors[item.name] ? `${item.name}-error` : undefined}
+                    {...register(item.name)}
+                    className="mt-1 block w-full rounded-md border border-input bg-background px-3 py-3 text-base text-foreground focus:border-navy focus:outline-none focus:ring-2 focus:ring-ring"
+                  />
+                  {errors[item.name] && (
+                    <p
+                      id={`${item.name}-error`}
+                      className="mt-1 text-xs text-destructive"
+                      role="alert"
+                    >
+                      {errors[item.name]?.message}
+                    </p>
+                  )}
+                </div>
+              ))}
+              <Button
+                type="submit"
+                className="h-auto w-full bg-amber py-3 font-semibold text-amber-foreground hover:bg-amber/90"
+              >
+                Continuar <ArrowRight aria-hidden="true" />
+              </Button>
+            </>
+          ) : (
+            <>
+              {LEAD_QUESTIONS.map((question) => (
+                <fieldset key={question.name}>
+                  <legend
+                    id={`${question.name}-label`}
+                    className="mb-2 text-sm font-semibold leading-snug text-foreground"
+                  >
+                    {question.label} *
+                  </legend>
+                  <Controller
+                    name={question.name}
+                    control={control}
+                    render={({ field }) => (
+                      <div
+                        role="radiogroup"
+                        aria-labelledby={`${question.name}-label`}
+                        aria-required="true"
+                        aria-invalid={!!errors[question.name]}
+                        aria-describedby={
+                          errors[question.name] ? `${question.name}-error` : undefined
+                        }
+                        className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2"
+                      >
+                        {question.options.map((option, index) => (
+                          <Button
+                            key={option}
+                            ref={index === 0 ? field.ref : undefined}
+                            type="button"
+                            role="radio"
+                            aria-checked={field.value === option}
+                            tabIndex={
+                              field.value === option || (!field.value && index === 0) ? 0 : -1
+                            }
+                            variant="outline"
+                            onClick={() => field.onChange(option)}
+                            onBlur={field.onBlur}
+                            onKeyDown={(event) => {
+                              const forward =
+                                event.key === "ArrowRight" || event.key === "ArrowDown";
+                              const backward = event.key === "ArrowLeft" || event.key === "ArrowUp";
+                              if (!forward && !backward) return;
+                              event.preventDefault();
+                              const next =
+                                (index + (forward ? 1 : -1) + question.options.length) %
+                                question.options.length;
+                              field.onChange(question.options[next]);
+                              const buttons =
+                                event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
+                                  '[role="radio"]',
+                                );
+                              buttons?.[next]?.focus();
+                            }}
+                            className={`h-auto min-h-12 justify-start whitespace-normal px-3 py-3 text-left text-sm leading-snug shadow-none ${field.value === option ? "border-navy bg-surface-soft text-navy ring-1 ring-navy hover:bg-surface-soft" : "border-border bg-background text-foreground hover:bg-surface-alt"}`}
+                          >
+                            <span
+                              aria-hidden="true"
+                              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${field.value === option ? "border-navy" : "border-input"}`}
+                            >
+                              {field.value === option && (
+                                <span className="h-2 w-2 rounded-full bg-navy" />
+                              )}
+                            </span>
+                            {option}
+                          </Button>
+                        ))}
+                      </div>
+                    )}
+                  />
+                  {errors[question.name] && (
+                    <p
+                      id={`${question.name}-error`}
+                      className="mt-1 text-xs text-destructive"
+                      role="alert"
+                    >
+                      {errors[question.name]?.message}
+                    </p>
+                  )}
+                </fieldset>
+              ))}
+              <div>
+                <div className="flex items-start gap-2.5">
+                  <input
+                    id="consentimiento"
+                    type="checkbox"
+                    {...register("consentimiento")}
+                    required
+                    aria-invalid={!!errors.consentimiento}
+                    aria-describedby={errors.consentimiento ? "consentimiento-error" : undefined}
+                    className="mt-0.5 h-5 w-5 shrink-0 rounded border-input accent-navy"
+                  />
+                  <label
+                    htmlFor="consentimiento"
+                    className="text-xs leading-relaxed text-muted-foreground"
+                  >
+                    He leído y acepto la{" "}
+                    <Link
+                      to="/privacidad"
+                      className="font-medium text-foreground underline underline-offset-2"
+                    >
+                      Política de privacidad
+                    </Link>{" "}
+                    para que Termosol Iberia S.L. me llame sobre esta consulta. *
+                  </label>
+                </div>
+                {errors.consentimiento && (
+                  <p
+                    id="consentimiento-error"
+                    className="mt-1 text-xs text-destructive"
+                    role="alert"
+                  >
+                    {errors.consentimiento.message}
+                  </p>
+                )}
+              </div>
+              {submitError && (
+                <p
+                  role="alert"
+                  className="rounded-md bg-destructive/10 px-3 py-2 text-xs text-destructive"
+                >
+                  {submitError}
+                </p>
               )}
-            </div>
-
-            <div>
-              <label htmlFor="codigo_postal" className="block text-sm font-medium text-foreground">
-                Código postal *
-              </label>
-              <input
-                id="codigo_postal"
-                type="text"
-                inputMode="numeric"
-                maxLength={5}
-                placeholder="47001"
-                {...register("codigo_postal")}
-                className="mt-1 block w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm text-foreground focus:border-navy focus:outline-none focus:ring-2 focus:ring-ring"
-              />
-              {errors.codigo_postal && (
-                <p className="mt-1 text-xs text-destructive">{errors.codigo_postal.message}</p>
-              )}
-            </div>
-          </div>
-
-          <div>
-            <label htmlFor="tipo_vivienda" className="block text-sm font-medium text-foreground">
-              Tipo de vivienda
-            </label>
-            <select
-              id="tipo_vivienda"
-              {...register("tipo_vivienda")}
-              className="mt-1 block w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm text-foreground focus:border-navy focus:outline-none focus:ring-2 focus:ring-ring"
-            >
-              <option value="Casa unifamiliar">Casa unifamiliar</option>
-              <option value="Adosado">Adosado</option>
-              <option value="Otro">Otro</option>
-            </select>
-          </div>
-
-          <div className="flex items-start gap-2.5">
-            <input
-              id="tiene_buhardilla"
-              type="checkbox"
-              {...register("tiene_buhardilla")}
-              className="mt-0.5 h-4 w-4 shrink-0 rounded border-input accent-navy"
-            />
-            <label htmlFor="tiene_buhardilla" className="text-sm leading-snug text-foreground">
-              Tengo una buhardilla o desván sin uso como vivienda
-            </label>
-          </div>
-
-          <div>
-            <div className="flex items-start gap-2.5">
-              <input
-                id="consentimiento"
-                type="checkbox"
-                {...register("consentimiento")}
-                className="mt-0.5 h-4 w-4 shrink-0 rounded border-input accent-navy"
-              />
-              <label htmlFor="consentimiento" className="text-xs leading-relaxed text-muted-foreground">
-                He leído y acepto la{" "}
-                <Link to="/privacidad" className="font-medium text-foreground underline underline-offset-2">
-                  Política de privacidad
-                </Link>{" "}
-                para que Termosol Iberia S.L. me llame sobre esta consulta. *
-              </label>
-            </div>
-            {errors.consentimiento && (
-              <p className="mt-1 text-xs text-destructive">{errors.consentimiento.message}</p>
-            )}
-          </div>
-
-          {submitError && (
-            <p className="rounded-md bg-destructive/10 px-3 py-2 text-xs text-destructive">
-              {submitError}
-            </p>
+              <Button
+                type="submit"
+                disabled={isSubmitting}
+                className="h-auto w-full whitespace-normal bg-amber py-3 font-semibold text-amber-foreground hover:bg-amber/90"
+              >
+                {isSubmitting ? "Enviando..." : "Quiero que me llamen"}
+              </Button>
+              <Button
+                type="button"
+                variant="link"
+                disabled={isSubmitting}
+                onClick={() => {
+                  setStep(1);
+                  requestAnimationFrame(() => progressRef.current?.focus());
+                }}
+                className="h-auto p-0 text-sm text-navy"
+              >
+                <ArrowLeft aria-hidden="true" /> Atrás
+              </Button>
+            </>
           )}
-
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full rounded-md bg-amber px-5 py-3 text-sm font-semibold text-amber-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
-          >
-            {isSubmitting ? "Enviando..." : "Quiero que me llamen"}
-          </button>
         </form>
       )}
     </div>

@@ -8,8 +8,14 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { existsSync } from "node:fs";
 
 export default defineConfig({
+  vite: {
+    define: {
+      "import.meta.env.TERMOSOL_SQUARE_LOGO": JSON.stringify(existsSync("public/logo-carre.png")),
+    },
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

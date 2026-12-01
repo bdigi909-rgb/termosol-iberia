@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep lead validation, qualification options, calculator-year mapping, and insert payload in `src/lib/lead.ts` so form behavior and tests share one contract.
+- Use a shared image-logo component with a text fallback; determine square-logo metadata at Vite startup/build so absent files never become favicon or social tags.
+- Keep unavailable database changes as pending SQL outside managed migration folders and apply them only with Lovable's migration tool; never manually edit generated types.

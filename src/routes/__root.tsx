@@ -16,6 +16,7 @@ import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { WhatsAppButton } from "../components/WhatsAppButton";
 import { CookieBanner } from "../components/CookieBanner";
+import { hasSquareLogo } from "@/lib/brand-assets";
 
 const CONSENT_DEFAULTS_SCRIPT = `window.dataLayer = window.dataLayer || [];
 function gtag() {
@@ -151,7 +152,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      hasSquareLogo
+        ? { rel: "icon", href: "/logo-carre.png", type: "image/png" }
+        : { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
     scripts: [{ children: CONSENT_DEFAULTS_SCRIPT }],
   }),

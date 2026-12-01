@@ -5,6 +5,7 @@ import { LeadForm } from "@/components/LeadForm";
 import { SavingsCalculator } from "@/components/SavingsCalculator";
 import { FaqSection } from "@/components/FaqSection";
 import { calculateEstimatedKwh, type CalculatorState } from "@/lib/calculator";
+import { hasSquareLogo, squareLogoUrl } from "@/lib/brand-assets";
 
 const PAGE_TITLE = "Aislamiento de buhardillas financiado con CAE | Termosol Iberia";
 const PAGE_DESCRIPTION =
@@ -19,6 +20,12 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: PAGE_DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...(hasSquareLogo
+        ? [
+            { property: "og:image", content: squareLogoUrl },
+            { name: "twitter:image", content: squareLogoUrl },
+          ]
+        : []),
     ],
   }),
   component: Index,
@@ -34,7 +41,10 @@ const TRUST_ITEMS = [
   { icon: Building2, text: "Empresa inscrita en el REA — Nº [Nº REA]" },
   { icon: ShieldCheck, text: "Ahorro verificado por verificador acreditado ENAC" },
   { icon: Clock, text: "1 día de instalación, sin escombros ni mudanzas" },
-  { icon: MapPin, text: "Zonas climáticas C, D y E — Castilla y León, Castilla-La Mancha, Aragón…" },
+  {
+    icon: MapPin,
+    text: "Zonas climáticas C, D y E — Castilla y León, Castilla-La Mancha, Aragón…",
+  },
 ];
 
 const STEPS = [
@@ -161,10 +171,7 @@ function Index() {
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((step) => (
-              <div
-                key={step.num}
-                className="rounded-xl border border-border bg-card p-6"
-              >
+              <div key={step.num} className="rounded-xl border border-border bg-card p-6">
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-navy font-display text-sm font-bold text-navy-foreground">
                   {step.num}
                 </span>
@@ -191,10 +198,7 @@ function Index() {
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
             {TRANSPARENCY_CARDS.map((card) => (
-              <div
-                key={card.title}
-                className="rounded-xl border border-border bg-card p-6"
-              >
+              <div key={card.title} className="rounded-xl border border-border bg-card p-6">
                 <h3 className="text-lg font-bold text-foreground">{card.title}</h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{card.body}</p>
               </div>

@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { calculateEstimatedKwh, formatKwh } from "@/lib/calculator";
-import { leadSchema } from "@/components/LeadForm";
+import {
+  calculatorYearAnswer,
+  contactSchema,
+  LEAD_QUESTIONS,
+  leadPayload,
+  leadSchema,
+} from "@/lib/lead";
 
 describe("RES022 savings calculator", () => {
   it("calculates zone E pre-1978 default (100 m² × 150 = 15.000 kWh/año)", () => {
@@ -26,7 +32,14 @@ describe("Spanish lead form validation", () => {
     telefono: "612 345 678",
     codigo_postal: "47001",
     tipo_vivienda: "Casa unifamiliar" as const,
-    tiene_buhardilla: true,
+    es_propietario: "Sí",
+    tiene_desvan: "Sí",
+    acceso_desvan: "Trampilla",
+    aislamiento_existente: "No",
+    anio_construccion: "Antes de 1979",
+    superficie_desvan: "50 – 100 m²",
+    calefaccion: "Gas",
+    horario_llamada: "Mañana",
     consentimiento: true,
   };
 
@@ -37,7 +50,73 @@ describe("Spanish lead form validation", () => {
 
   it("rejects invalid phone, invalid postal code, or missing consent", () => {
     expect(leadSchema.safeParse({ ...validBase, telefono: "12345" }).success).toBe(false);
-    expect(leadSchema.safeParse({ ...validBase, codigo_postal: "99999" }).success).toBe(false);
+    expect(leadSchema.safeParse({ ...validBase, codigo_postal: "4700" }).success).toBe(false);
+    expect(leadSchema.safeParse({ ...validBase, codigo_postal: "47a01" }).success).toBe(false);
     expect(leadSchema.safeParse({ ...validBase, consentimiento: false }).success).toBe(false);
+  });
+
+  it("validates contact details before any qualification answers are supplied", () => {
+    expect(
+      contactSchema.safeParse({
+        nombre: "Carlos García",
+        telefono: "612345678",
+        codigo_postal: "47001",
+      }).success,
+    ).toBe(true);
+    expect(
+      contactSchema.safeParse({ nombre: "", telefono: "123", codigo_postal: "4700" }).success,
+    ).toBe(false);
+  });
+
+  it.each(LEAD_QUESTIONS)("requires one allowed answer for $name", ({ name, options }) => {
+    expect(leadSchema.safeParse({ ...validBase, [name]: undefined }).success).toBe(false);
+    expect(leadSchema.safeParse({ ...validBase, [name]: "invalid answer" }).success).toBe(false);
+    for (const option of options)
+      expect(leadSchema.safeParse({ ...validBase, [name]: option }).success).toBe(true);
+  });
+
+  it.each([
+    ["pre1978", "Antes de 1979"],
+    ["1979_2006", "1979 – 2006"],
+    ["post2007", "Después de 2006"],
+  ] as const)("maps calculator year %s to the matching form answer", (yearBand, answer) => {
+    const state = { zone: "E" as const, yearBand, surface: 100, kwh: 15000, interacted: true };
+    expect(calculatorYearAnswer(state)).toBe(answer);
+    expect(calculatorYearAnswer({ ...state, interacted: false })).toBeUndefined();
+  });
+
+  it("sends all qualification fields with calculator data only when used", () => {
+    const parsed = leadSchema.parse(validBase);
+    const state = {
+      zone: "E" as const,
+      yearBand: "pre1978" as const,
+      surface: 100,
+      kwh: 15000,
+      interacted: true,
+    };
+    const payload = leadPayload(parsed, state);
+    expect(payload).toEqual({
+      nombre: "Carlos García",
+      telefono: "612 345 678",
+      codigo_postal: "47001",
+      es_propietario: "Sí",
+      tipo_vivienda: "Casa unifamiliar",
+      tiene_desvan: "Sí",
+      acceso_desvan: "Trampilla",
+      aislamiento_existente: "No",
+      anio_construccion: "Antes de 1979",
+      superficie_desvan: "50 – 100 m²",
+      calefaccion: "Gas",
+      horario_llamada: "Mañana",
+      zona_estimada: "E",
+      superficie: 100,
+      kwh_estimado: 15000,
+      source: "landing",
+    });
+    expect(leadPayload(parsed, { ...state, interacted: false })).toMatchObject({
+      zona_estimada: null,
+      superficie: null,
+      kwh_estimado: null,
+    });
   });
 });
