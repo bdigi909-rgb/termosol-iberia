@@ -4,13 +4,15 @@ import { Building2, Check, Clock, MapPin, ShieldCheck } from "lucide-react";
 import { LeadForm } from "@/components/LeadForm";
 import { SavingsCalculator } from "@/components/SavingsCalculator";
 import { FaqSection } from "@/components/FaqSection";
+import { Photo } from "@/components/Photo";
 import { calculateEstimatedKwh, type CalculatorState } from "@/lib/calculator";
 import { hasSquareLogo, squareLogoUrl } from "@/lib/brand-assets";
 import { Button } from "@/components/ui/button";
 
-const PAGE_TITLE = "Aislamiento de buhardillas financiado con CAE | Termosol Iberia";
+const PAGE_TITLE =
+  "Aislamiento de buhardillas en Castilla y León financiado con CAE | Termosol Iberia";
 const PAGE_DESCRIPTION =
-  "Insuflamos aislamiento en buhardillas y desvanes no habitables de viviendas unifamiliares en zonas climáticas C, D y E. Financiado con Certificados de Ahorro Energético (CAE).";
+  "Insuflamos aislamiento en buhardillas y desvanes no habitables de viviendas unifamiliares en Castilla y León (zonas climáticas D y E). Financiado con Certificados de Ahorro Energético (CAE).";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -42,10 +44,7 @@ const TRUST_ITEMS = [
   { icon: Building2, text: "Empresa inscrita en el REA — Nº [Nº REA]" },
   { icon: ShieldCheck, text: "Ahorro verificado por verificador acreditado ENAC" },
   { icon: Clock, text: "1 día de instalación, sin escombros ni mudanzas" },
-  {
-    icon: MapPin,
-    text: "Zonas climáticas C, D y E — Castilla y León, Castilla-La Mancha, Aragón…",
-  },
+  { icon: MapPin, text: "Trabajamos en Castilla y León — zonas climáticas D y E" },
 ];
 
 const STEPS = [
@@ -101,37 +100,40 @@ function Index() {
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-start lg:gap-12 lg:px-8">
           <div className="lg:col-span-7">
             <p className="inline-block rounded-full border border-border px-3.5 py-1 text-xs font-medium text-muted-foreground">
-              Sistema CAE · Real Decreto 36/2023
+              Castilla y León · Sistema CAE · Real Decreto 36/2023
             </p>
             <h1 className="mt-5 text-4xl font-bold leading-tight sm:text-5xl">
-              Aísla tu buhardilla <span className="bg-amber px-1 text-amber-foreground">en un día</span> y deja de calentar el tejado.
+              Aísla tu buhardilla{" "}
+              <span className="bg-amber px-1 text-amber-foreground">en un día</span> y deja de
+              calentar el tejado.
             </h1>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
               Insuflamos aislamiento en buhardillas y desvanes no habitables de viviendas
-              unifamiliares en zonas climáticas C, D y E. El valor de los Certificados de Ahorro
-              Energético (CAE) financia gran parte o la totalidad de la obra, y te lo confirmamos
-              por escrito antes de empezar.
+              unifamiliares de Castilla y León (zonas climáticas D y E). El valor de los
+              Certificados de Ahorro Energético (CAE) financia gran parte o la totalidad de la
+              obra, y te lo confirmamos por escrito antes de empezar.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
               <Button asChild variant="cta" className="h-auto whitespace-normal px-5 py-3">
-              <a href="#contacto">
-                Ver si mi casa es elegible
-              </a>
+                <a href="#contacto">Ver si mi casa es elegible</a>
               </Button>
-              <Button asChild variant="outline" className="h-auto whitespace-normal border-primary px-5 py-3 text-base font-semibold hover:bg-background">
-              <a
-                href="#calculadora"
+              <Button
+                asChild
+                variant="outline"
+                className="h-auto whitespace-normal border-primary px-5 py-3 text-base font-semibold hover:bg-background"
               >
-                Calcular mi ahorro
-              </a>
+                <a href="#calculadora">Calcular mi ahorro</a>
               </Button>
             </div>
 
             <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {HERO_CHECKS.map((item) => (
                 <li key={item} className="flex items-center gap-2 text-sm text-foreground">
-                  <Check className="h-5 w-5 shrink-0 rounded-full bg-background p-0.5 text-leaf" aria-hidden="true" />
+                  <Check
+                    className="h-5 w-5 shrink-0 rounded-full bg-background p-0.5 text-leaf"
+                    aria-hidden="true"
+                  />
                   <span>{item}</span>
                 </li>
               ))}
@@ -155,19 +157,56 @@ function Index() {
         </div>
       </section>
 
-      <section id="como-funciona" className="scroll-mt-24 bg-surface-soft py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
+      <section
+        id="problema"
+        className="scroll-mt-24 border-t border-border bg-background py-16 sm:py-20"
+      >
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
+          <Photo
+            src="/images/desvan-sin-aislar.jpg"
+            alt="Desván con vigas de madera y tejas a la vista, sin aislamiento"
+            caption="Un desván sin aislar (imagen ilustrativa)"
+          />
+          <div>
             <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Cómo funciona
+              El problema
             </p>
             <h2 className="mt-2 text-3xl font-bold text-foreground sm:text-4xl">
-              Cuatro pasos, y tú solo abres la puerta.
+              Un desván sin aislar es por donde se escapa tu calefacción.
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-              Nos ocupamos de todo el expediente CAE: certificado energético, instalación, fotos,
-              verificación y cesión del ahorro al sujeto delegado.
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              En una vivienda sin aislar, hasta un 30 % del calor puede perderse por la cubierta.
+              En invierno pagas por calentar el tejado; en verano, el calor entra por el mismo
+              sitio.
             </p>
+            <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+              Con los inviernos de Castilla y León, aislar la buhardilla es una de las mejoras más
+              rentables de una casa: se hace en un día y sin obras en las habitaciones.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="como-funciona" className="scroll-mt-24 bg-surface-soft py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-center">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                Cómo funciona
+              </p>
+              <h2 className="mt-2 text-3xl font-bold text-foreground sm:text-4xl">
+                Cuatro pasos, y tú solo abres la puerta.
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+                Nos ocupamos de todo el expediente CAE: certificado energético, instalación, fotos,
+                verificación y cesión del ahorro al sujeto delegado.
+              </p>
+            </div>
+            <Photo
+              src="/images/desvan-vacio.jpg"
+              alt="Desván vacío con estructura de madera bajo cubierta"
+              caption="Imagen ilustrativa"
+            />
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -188,13 +227,20 @@ function Index() {
 
       <section id="transparencia" className="scroll-mt-24 bg-surface-soft py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Sin letra pequeña
-            </p>
-            <h2 className="mt-2 text-3xl font-bold text-foreground sm:text-4xl">
-              Has visto anuncios de «aislamiento por 1 €». Así trabajamos nosotros.
-            </h2>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-center">
+            <Photo
+              src="/images/tejado-espanol.jpg"
+              alt="Tejado de teja árabe con buhardilla de madera"
+              caption="Imagen ilustrativa"
+            />
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                Sin letra pequeña
+              </p>
+              <h2 className="mt-2 text-3xl font-bold text-foreground sm:text-4xl">
+                Has visto anuncios de «aislamiento por 1 €». Así trabajamos nosotros.
+              </h2>
+            </div>
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -216,9 +262,7 @@ function Index() {
             Este invierno, que el calor se quede en casa.
           </h2>
           <Button asChild variant="cta" className="h-auto shrink-0 whitespace-normal px-6 py-3">
-          <a href="#contacto">
-            Comprobar mi vivienda gratis
-          </a>
+            <a href="#contacto">Comprobar mi vivienda gratis</a>
           </Button>
         </div>
       </section>

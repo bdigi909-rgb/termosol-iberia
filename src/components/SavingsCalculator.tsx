@@ -6,8 +6,10 @@ import {
   type YearBand,
 } from "@/lib/calculator";
 import { Button } from "@/components/ui/button";
+import { Photo } from "@/components/Photo";
 
-const ZONES: ClimateZone[] = ["C", "D", "E"];
+// Castilla y León: todas las provincias están en zona climática D o E.
+const ZONES: ClimateZone[] = ["D", "E"];
 const YEAR_BANDS: { id: YearBand; label: string }[] = [
   { id: "pre1978", label: "Hasta 1978" },
   { id: "1979_2006", label: "1979 – 2006" },
@@ -37,7 +39,8 @@ export function SavingsCalculator({
   return (
     <section id="calculadora" className="scroll-mt-24 bg-background py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-center">
+        <div>
           <h2 className="text-3xl font-bold text-foreground sm:text-4xl">
             ¿Cuánta energía dejarías de perder?
           </h2>
@@ -47,12 +50,19 @@ export function SavingsCalculator({
             energético.
           </p>
         </div>
+        <Photo
+          src="/images/tejado-chimenea.jpg"
+          alt="Tejado de teja con chimenea encendida en invierno"
+          caption="Imagen ilustrativa"
+          className="hidden lg:block"
+        />
+        </div>
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
           <div className="space-y-6 rounded-xl border border-border bg-card p-6 sm:p-8 lg:col-span-7">
             <div>
               <span className="block text-sm font-semibold text-foreground">Zona climática</span>
-              <div className="mt-2.5 grid grid-cols-3 gap-2.5" role="group" aria-label="Zona climática">
+              <div className="mt-2.5 grid grid-cols-2 gap-2.5" role="group" aria-label="Zona climática">
                 {ZONES.map((z) => {
                   const active = state.zone === z;
                   return (

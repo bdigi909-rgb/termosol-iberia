@@ -5,7 +5,12 @@ const FAQ_ITEMS = [
   {
     question: "¿Qué viviendas son elegibles?",
     answer:
-      "Viviendas privadas existentes en zonas climáticas C, D o E con una buhardilla, desván o bajocubierta no habitable y accesible.",
+      "Viviendas privadas existentes en Castilla y León (zonas climáticas D y E) con una buhardilla, desván o bajocubierta no habitable y accesible.",
+  },
+  {
+    question: "¿En qué zona trabajáis?",
+    answer:
+      "En Castilla y León. Si tu vivienda está en otra comunidad, déjanos tus datos y te diremos si podemos atenderte.",
   },
   {
     question: "¿Qué es un CAE?",
