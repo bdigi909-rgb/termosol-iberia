@@ -8,10 +8,16 @@ export function BeforeAfter({
   before,
   after,
   caption,
+  aspect = "aspect-[3/4]",
+  stacked = false,
 }: {
   before: { src: string; alt: string };
   after: { src: string; alt: string };
   caption: string;
+  /** Tailwind aspect class for both pictures. */
+  aspect?: string;
+  /** Show the pictures one above the other (better for landscape photos). */
+  stacked?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
   if (failed) return null;
@@ -21,7 +27,7 @@ export function BeforeAfter({
   ];
   return (
     <figure>
-      <div className="grid grid-cols-2 gap-3">
+      <div className={`grid gap-3 ${stacked ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-1" : "grid-cols-2"}`}>
         {items.map((item) => (
           <div key={item.label} className="relative">
             <img
@@ -30,7 +36,7 @@ export function BeforeAfter({
               loading="lazy"
               decoding="async"
               onError={() => setFailed(true)}
-              className="aspect-[3/4] w-full rounded-xl border border-border object-cover"
+              className={`${aspect} w-full rounded-xl border border-border object-cover`}
             />
             <span
               className={`absolute left-2 top-2 rounded-md px-2.5 py-1 text-xs font-bold ${

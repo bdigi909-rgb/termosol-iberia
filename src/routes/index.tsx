@@ -163,10 +163,18 @@ function Index() {
         className="scroll-mt-24 border-t border-border bg-background py-16 sm:py-20"
       >
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
-          <Photo
-            src="/images/desvan-sin-aislar.jpg"
-            alt="Desván con vigas de madera y tejas a la vista, sin aislamiento"
-            caption="Un desván sin aislar (imagen ilustrativa)"
+          <BeforeAfter
+            stacked
+            aspect="aspect-[3/2]"
+            before={{
+              src: "/images/desvan-antes.jpg",
+              alt: "Desván con suelo de madera y vigas a la vista, sin aislamiento",
+            }}
+            after={{
+              src: "/images/desvan-despues.jpg",
+              alt: "El mismo desván con una capa gruesa de lana mineral insuflada sobre el suelo",
+            }}
+            caption="Simulación: el mismo desván antes y después del aislamiento insuflado (imágenes ilustrativas)."
           />
           <div>
             <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
@@ -203,16 +211,10 @@ function Index() {
                 verificación y cesión del ahorro al sujeto delegado.
               </p>
             </div>
-            <BeforeAfter
-              before={{
-                src: "/images/desvan-vacio.jpg",
-                alt: "Desván sin aislar con suelo de tablas de madera a la vista",
-              }}
-              after={{
-                src: "/images/desvan-aislado.jpg",
-                alt: "El mismo desván con una capa gruesa de lana mineral insuflada sobre el suelo",
-              }}
-              caption="Simulación: desván antes y después del aislamiento insuflado (imágenes ilustrativas)."
+            <Photo
+              src="/images/desvan-vacio.jpg"
+              alt="Desván vacío con estructura de madera bajo cubierta"
+              caption="Imagen ilustrativa"
             />
           </div>
 
