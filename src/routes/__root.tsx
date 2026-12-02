@@ -152,9 +152,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      hasSquareLogo
-        ? { rel: "icon", href: "/logo-carre.png", type: "image/png" }
-        : { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      ...(hasSquareLogo
+        ? [{ rel: "icon", href: "/favicon.png", type: "image/png" }]
+        : []),
     ],
     scripts: [{ children: CONSENT_DEFAULTS_SCRIPT }],
   }),
