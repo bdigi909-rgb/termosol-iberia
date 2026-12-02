@@ -52,6 +52,15 @@ describe("Spanish lead form validation", () => {
     expect(leadSchema.safeParse({ ...validBase, telefono: "12345" }).success).toBe(false);
     expect(leadSchema.safeParse({ ...validBase, codigo_postal: "4700" }).success).toBe(false);
     expect(leadSchema.safeParse({ ...validBase, codigo_postal: "47a01" }).success).toBe(false);
+  });
+
+  it("only accepts postal codes from Castilla y León provinces", () => {
+    for (const cp of ["05001", "09001", "24001", "34001", "37001", "40001", "42001", "47001", "49001"]) {
+      expect(leadSchema.safeParse({ ...validBase, codigo_postal: cp }).success).toBe(true);
+    }
+    for (const cp of ["28001", "08001", "41001", "45001"]) {
+      expect(leadSchema.safeParse({ ...validBase, codigo_postal: cp }).success).toBe(false);
+    }
     expect(leadSchema.safeParse({ ...validBase, consentimiento: false }).success).toBe(false);
   });
 

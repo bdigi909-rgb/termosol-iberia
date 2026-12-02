@@ -10,7 +10,7 @@ const FAQ_ITEMS = [
   {
     question: "¿En qué zona trabajáis?",
     answer:
-      "En Castilla y León. Si tu vivienda está en otra comunidad, déjanos tus datos y te diremos si podemos atenderte.",
+      "En las nueve provincias de Castilla y León: Ávila, Burgos, León, Palencia, Salamanca, Segovia, Soria, Valladolid y Zamora. De momento no atendemos viviendas de otras comunidades.",
   },
   {
     question: "¿Qué es un CAE?",
