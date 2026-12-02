@@ -94,7 +94,7 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
           className="mt-6 flex items-start gap-3 rounded-lg bg-surface-soft p-4 text-foreground"
           role="status"
         >
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-navy" />
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 rounded-full bg-background text-leaf" />
           <p className="text-sm font-medium leading-relaxed">
             ¡Gracias! Te llamaremos en menos de 24 h laborables.
           </p>
@@ -148,7 +148,7 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
                     aria-invalid={!!errors[item.name]}
                     aria-describedby={errors[item.name] ? `${item.name}-error` : undefined}
                     {...register(item.name)}
-                    className="mt-1 block w-full rounded-md border border-input bg-background px-3 py-3 text-base text-foreground focus:border-navy focus:outline-none focus:ring-2 focus:ring-ring"
+                    className="mt-1 block w-full rounded-md border border-input bg-background px-3 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-navy focus:outline-none focus:ring-2 focus:ring-ring"
                   />
                   {errors[item.name] && (
                     <p
@@ -163,7 +163,8 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
               ))}
               <Button
                 type="submit"
-                className="h-auto w-full bg-amber py-3 font-semibold text-amber-foreground hover:bg-amber/90"
+                variant="cta"
+                className="h-auto w-full py-3"
               >
                 Continuar <ArrowRight aria-hidden="true" />
               </Button>
@@ -228,7 +229,7 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
                               className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${field.value === option ? "border-navy" : "border-input"}`}
                             >
                               {field.value === option && (
-                                <span className="h-2 w-2 rounded-full bg-navy" />
+                                <span className="h-2 w-2 rounded-full bg-leaf" />
                               )}
                             </span>
                             {option}
@@ -294,7 +295,8 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="h-auto w-full whitespace-normal bg-amber py-3 font-semibold text-amber-foreground hover:bg-amber/90"
+                variant="cta"
+                className="h-auto w-full whitespace-normal py-3"
               >
                 {isSubmitting ? "Enviando..." : "Quiero que me llamen"}
               </Button>

@@ -33,7 +33,7 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="scroll-mt-20 bg-surface-alt py-16 sm:py-20">
+    <section id="faq" className="scroll-mt-24 bg-background py-16 sm:py-20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <h2 className="text-3xl font-bold text-foreground sm:text-4xl">Preguntas frecuentes</h2>
         <div className="mt-8 divide-y divide-border rounded-xl border border-border bg-card">

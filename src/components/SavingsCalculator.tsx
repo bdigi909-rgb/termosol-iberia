@@ -5,6 +5,7 @@ import {
   type ClimateZone,
   type YearBand,
 } from "@/lib/calculator";
+import { Button } from "@/components/ui/button";
 
 const ZONES: ClimateZone[] = ["C", "D", "E"];
 const YEAR_BANDS: { id: YearBand; label: string }[] = [
@@ -34,7 +35,7 @@ export function SavingsCalculator({
   };
 
   return (
-    <section id="calculadora" className="scroll-mt-20 bg-surface-alt py-16 sm:py-20">
+    <section id="calculadora" className="scroll-mt-24 bg-background py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <h2 className="text-3xl font-bold text-foreground sm:text-4xl">
@@ -55,19 +56,20 @@ export function SavingsCalculator({
                 {ZONES.map((z) => {
                   const active = state.zone === z;
                   return (
-                    <button
+                    <Button
+                      variant="outline"
                       key={z}
                       type="button"
                       aria-pressed={active}
                       onClick={() => update({ zone: z })}
                       className={
                         active
-                          ? "rounded-md bg-navy px-4 py-2.5 text-sm font-semibold text-navy-foreground"
-                          : "rounded-md border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-soft"
+                          ? "h-auto min-h-11 rounded-md bg-navy px-4 py-2.5 text-sm font-semibold text-navy-foreground hover:bg-navy hover:text-navy-foreground"
+                          : "h-auto min-h-11 rounded-md border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-soft"
                       }
                     >
                       Zona {z}
-                    </button>
+                    </Button>
                   );
                 })}
               </div>
@@ -81,19 +83,20 @@ export function SavingsCalculator({
                 {YEAR_BANDS.map((band) => {
                   const active = state.yearBand === band.id;
                   return (
-                    <button
+                    <Button
+                      variant="outline"
                       key={band.id}
                       type="button"
                       aria-pressed={active}
                       onClick={() => update({ yearBand: band.id })}
                       className={
                         active
-                          ? "rounded-md bg-navy px-3 py-2.5 text-sm font-semibold text-navy-foreground"
-                          : "rounded-md border border-border bg-background px-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-soft"
+                          ? "h-auto min-h-11 rounded-md bg-navy px-3 py-2.5 text-sm font-semibold text-navy-foreground hover:bg-navy hover:text-navy-foreground"
+                          : "h-auto min-h-11 rounded-md border border-border bg-background px-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-soft"
                       }
                     >
                       {band.label}
-                    </button>
+                    </Button>
                   );
                 })}
               </div>
@@ -133,12 +136,11 @@ export function SavingsCalculator({
             <p className="mt-4 text-xs leading-relaxed text-navy-foreground/75">
               Cálculo orientativo para zona {state.zone} y {state.surface} m² según ficha RES022.
             </p>
-            <a
-              href="#contacto"
-              className="mt-6 inline-flex w-full items-center justify-center rounded-md bg-amber px-5 py-3 text-sm font-semibold text-amber-foreground transition-opacity hover:opacity-90"
-            >
+            <Button asChild variant="cta" className="mt-6 h-auto w-full whitespace-normal px-5 py-3">
+            <a href="#contacto">
               Confirmar con un técnico
             </a>
+            </Button>
           </div>
         </div>
       </div>

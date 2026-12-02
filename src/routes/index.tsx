@@ -6,6 +6,7 @@ import { SavingsCalculator } from "@/components/SavingsCalculator";
 import { FaqSection } from "@/components/FaqSection";
 import { calculateEstimatedKwh, type CalculatorState } from "@/lib/calculator";
 import { hasSquareLogo, squareLogoUrl } from "@/lib/brand-assets";
+import { Button } from "@/components/ui/button";
 
 const PAGE_TITLE = "Aislamiento de buhardillas financiado con CAE | Termosol Iberia";
 const PAGE_DESCRIPTION =
@@ -96,16 +97,16 @@ function Index() {
 
   return (
     <main>
-      <section className="bg-navy py-14 text-navy-foreground sm:py-20">
+      <section className="bg-surface-soft py-14 text-foreground sm:py-20">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-start lg:gap-12 lg:px-8">
           <div className="lg:col-span-7">
-            <p className="inline-block rounded-full border border-navy-foreground/20 px-3.5 py-1 text-xs font-medium tracking-wide text-navy-foreground/90">
+            <p className="inline-block rounded-full border border-border px-3.5 py-1 text-xs font-medium text-muted-foreground">
               Sistema CAE · Real Decreto 36/2023
             </p>
             <h1 className="mt-5 text-4xl font-bold leading-tight sm:text-5xl">
-              Aísla tu buhardilla en un día y deja de calentar el tejado.
+              Aísla tu buhardilla <span className="bg-amber px-1 text-amber-foreground">en un día</span> y deja de calentar el tejado.
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-navy-foreground/85 sm:text-lg">
+            <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
               Insuflamos aislamiento en buhardillas y desvanes no habitables de viviendas
               unifamiliares en zonas climáticas C, D y E. El valor de los Certificados de Ahorro
               Energético (CAE) financia gran parte o la totalidad de la obra, y te lo confirmamos
@@ -113,24 +114,24 @@ function Index() {
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
-              <a
-                href="#contacto"
-                className="inline-flex items-center justify-center rounded-md bg-amber px-5 py-3 text-sm font-semibold text-amber-foreground transition-opacity hover:opacity-90"
-              >
+              <Button asChild variant="cta" className="h-auto whitespace-normal px-5 py-3">
+              <a href="#contacto">
                 Ver si mi casa es elegible
               </a>
+              </Button>
+              <Button asChild variant="outline" className="h-auto whitespace-normal border-primary px-5 py-3 text-base font-semibold hover:bg-background">
               <a
                 href="#calculadora"
-                className="inline-flex items-center justify-center rounded-md border border-navy-foreground/35 px-5 py-3 text-sm font-semibold text-navy-foreground transition-colors hover:bg-navy-foreground/10"
               >
                 Calcular mi ahorro
               </a>
+              </Button>
             </div>
 
             <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {HERO_CHECKS.map((item) => (
-                <li key={item} className="flex items-center gap-2 text-sm text-navy-foreground/90">
-                  <Check className="h-4 w-4 shrink-0 text-amber" aria-hidden="true" />
+                <li key={item} className="flex items-center gap-2 text-sm text-foreground">
+                  <Check className="h-5 w-5 shrink-0 rounded-full bg-background p-0.5 text-leaf" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -143,18 +144,18 @@ function Index() {
         </div>
       </section>
 
-      <section className="bg-surface-soft py-8">
+      <section className="bg-background py-8">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
           {TRUST_ITEMS.map(({ icon: Icon, text }) => (
             <div key={text} className="flex items-start gap-3">
-              <Icon className="mt-0.5 h-5 w-5 shrink-0 text-navy" aria-hidden="true" />
+              <Icon className="mt-0.5 h-5 w-5 shrink-0 text-leaf" aria-hidden="true" />
               <p className="text-sm font-medium leading-snug text-foreground">{text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section id="como-funciona" className="scroll-mt-20 bg-background py-16 sm:py-20">
+      <section id="como-funciona" className="scroll-mt-24 bg-surface-soft py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
@@ -185,7 +186,7 @@ function Index() {
 
       <SavingsCalculator state={calculatorState} onChange={setCalculatorState} />
 
-      <section id="transparencia" className="scroll-mt-20 bg-background py-16 sm:py-20">
+      <section id="transparencia" className="scroll-mt-24 bg-surface-soft py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
@@ -209,17 +210,16 @@ function Index() {
 
       <FaqSection />
 
-      <section className="bg-amber py-14 text-amber-foreground sm:py-16">
+      <section className="bg-surface-soft py-14 text-foreground sm:py-16">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
           <h2 className="text-2xl font-bold sm:text-3xl">
             Este invierno, que el calor se quede en casa.
           </h2>
-          <a
-            href="#contacto"
-            className="inline-flex shrink-0 items-center justify-center rounded-md bg-navy px-6 py-3 text-sm font-semibold text-navy-foreground transition-opacity hover:opacity-90"
-          >
+          <Button asChild variant="cta" className="h-auto shrink-0 whitespace-normal px-6 py-3">
+          <a href="#contacto">
             Comprobar mi vivienda gratis
           </a>
+          </Button>
         </div>
       </section>
     </main>
