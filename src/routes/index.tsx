@@ -5,6 +5,7 @@ import { LeadForm } from "@/components/LeadForm";
 import { SavingsCalculator } from "@/components/SavingsCalculator";
 import { FaqSection } from "@/components/FaqSection";
 import { Photo } from "@/components/Photo";
+import { BeforeAfter } from "@/components/BeforeAfter";
 import { calculateEstimatedKwh, type CalculatorState } from "@/lib/calculator";
 import { hasSquareLogo, squareLogoUrl } from "@/lib/brand-assets";
 import { Button } from "@/components/ui/button";
@@ -202,10 +203,16 @@ function Index() {
                 verificación y cesión del ahorro al sujeto delegado.
               </p>
             </div>
-            <Photo
-              src="/images/desvan-vacio.jpg"
-              alt="Desván vacío con estructura de madera bajo cubierta"
-              caption="Imagen ilustrativa"
+            <BeforeAfter
+              before={{
+                src: "/images/desvan-vacio.jpg",
+                alt: "Desván sin aislar con suelo de tablas de madera a la vista",
+              }}
+              after={{
+                src: "/images/desvan-aislado.jpg",
+                alt: "El mismo desván con una capa gruesa de lana mineral insuflada sobre el suelo",
+              }}
+              caption="Simulación: desván antes y después del aislamiento insuflado (imágenes ilustrativas)."
             />
           </div>
 
