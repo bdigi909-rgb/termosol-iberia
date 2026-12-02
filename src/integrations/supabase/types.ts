@@ -28,6 +28,7 @@ export type Database = {
           tipo_vivienda: string
           zona_estimada: string | null
         }
+        ComputedFields: never
         Insert: {
           codigo_postal: string
           created_at?: string
