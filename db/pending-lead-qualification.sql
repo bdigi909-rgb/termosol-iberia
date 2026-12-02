@@ -7,6 +7,8 @@ ALTER TABLE public.leads
   ADD COLUMN anio_construccion text,
   ADD COLUMN superficie_desvan text,
   ADD COLUMN calefaccion text,
-  ADD COLUMN horario_llamada text;
+  ADD COLUMN horario_llamada text,
+  ADD COLUMN municipio text,
+  ADD COLUMN email text;
 COMMENT ON COLUMN public.leads.tiene_buhardilla IS 'DEPRECATED: replaced by tiene_desvan; retained for existing records and compatibility.';
 UPDATE public.leads SET tiene_desvan = CASE WHEN tiene_buhardilla THEN 'Sí' ELSE 'No' END WHERE tiene_desvan IS NULL;

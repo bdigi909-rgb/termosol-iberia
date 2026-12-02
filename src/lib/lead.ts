@@ -33,7 +33,7 @@ export const contactSchema = z.object({
     .trim()
     .refine(
       (value) => /^(?:(?:\+|00)34[\s.-]?)?[6789](?:[\s.-]?\d){8}$/.test(value),
-      "Introduce un teléfono español válido (9 dígitos).",
+      "Introduce un teléfono español de 9 cifras que empiece por 6, 7, 8 o 9 (ej.: 612 345 678).",
     ),
   codigo_postal: z
     .string()
@@ -43,11 +43,17 @@ export const contactSchema = z.object({
       (value) => isServedPostalCode(value),
       "Por ahora solo trabajamos en Castilla y León (Ávila, Burgos, León, Palencia, Salamanca, Segovia, Soria, Valladolid y Zamora).",
     ),
+  // El cahier des charges pide la localidad exacta: la altitud puede cambiar la zona climática.
+  municipio: z
+    .string()
+    .trim()
+    .min(2, "Indica el municipio de la vivienda.")
+    .max(80, "Máximo 80 caracteres."),
 });
 
 export const leadSchema = contactSchema.extend({
   es_propietario: z.enum(["Sí", "No"], { error: "Selecciona una opción." }),
-  tipo_vivienda: z.enum(["Casa unifamiliar", "Adosado", "Piso", "Otro"], {
+  tipo_vivienda: z.enum(["Casa unifamiliar", "Adosado", "Piso", "Local u oficina (no es vivienda)", "Otro"], {
     error: "Selecciona una opción.",
   }),
   tiene_desvan: z.enum(["Sí", "No", "No estoy seguro"], { error: "Selecciona una opción." }),
@@ -64,10 +70,19 @@ export const leadSchema = contactSchema.extend({
   superficie_desvan: z.enum(["Menos de 50 m²", "50 – 100 m²", "Más de 100 m²", "No lo sé"], {
     error: "Selecciona una opción.",
   }),
-  calefaccion: z.enum(["Gas", "Gasóleo", "Eléctrica", "Leña o pellets", "Bomba de calor", "Otra"], {
+  calefaccion: z.enum(["Gas", "Gasóleo", "Eléctrica", "Leña o pellets", "Bomba de calor", "Otra", "Sin calefacción"], {
     error: "Selecciona una opción.",
   }),
   horario_llamada: z.enum(["Mañana", "Tarde", "Indiferente"], { error: "Selecciona una opción." }),
+  email: z
+    .string()
+    .trim()
+    .max(120, "Máximo 120 caracteres.")
+    .refine(
+      (value) => value === "" || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value),
+      "Introduce un email válido o déjalo vacío.",
+    )
+    .optional(),
   consentimiento: z
     .boolean()
     .refine((value) => value === true, "Debes aceptar la política de privacidad."),
@@ -76,7 +91,7 @@ export const leadSchema = contactSchema.extend({
 export type LeadFormValues = z.infer<typeof leadSchema>;
 export type QuestionName = Exclude<
   keyof LeadFormValues,
-  keyof z.infer<typeof contactSchema> | "consentimiento"
+  keyof z.infer<typeof contactSchema> | "consentimiento" | "email"
 >;
 
 export const LEAD_QUESTIONS: { name: QuestionName; label: string; options: readonly string[] }[] = [
@@ -138,9 +153,10 @@ export function calculatorYearAnswer(state: CalculatorState) {
 }
 
 export function leadPayload(data: LeadFormValues, state: CalculatorState) {
-  const { consentimiento: _consent, ...answers } = data;
+  const { consentimiento: _consent, email, ...answers } = data;
   return {
     ...answers,
+    email: email ? email : null,
     zona_estimada: state.interacted ? state.zone : null,
     superficie: state.interacted ? state.surface : null,
     kwh_estimado: state.interacted ? state.kwh : null,

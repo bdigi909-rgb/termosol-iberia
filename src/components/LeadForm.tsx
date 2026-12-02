@@ -32,7 +32,14 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
     formState: { errors, isSubmitting },
   } = useForm<LeadFormValues>({
     resolver: zodResolver(leadSchema),
-    defaultValues: { nombre: "", telefono: "", codigo_postal: "", consentimiento: false },
+    defaultValues: {
+      nombre: "",
+      telefono: "",
+      codigo_postal: "",
+      municipio: "",
+      email: "",
+      consentimiento: false,
+    },
   });
 
   useEffect(() => {
@@ -43,7 +50,7 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
   }, [calculatorState.interacted, calculatorState.yearBand, getFieldState, setValue]);
 
   const continueForm = async () => {
-    if (await trigger(["nombre", "telefono", "codigo_postal"], { shouldFocus: true })) {
+    if (await trigger(["nombre", "telefono", "codigo_postal", "municipio"], { shouldFocus: true })) {
       setStep(2);
       requestAnimationFrame(() => progressRef.current?.focus());
     }
@@ -130,6 +137,13 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
                     type: "text",
                     autoComplete: "postal-code",
                     placeholder: "47001",
+                  },
+                  {
+                    name: "municipio",
+                    label: "Municipio",
+                    type: "text",
+                    autoComplete: "address-level2",
+                    placeholder: "Valladolid",
                   },
                 ] as const
               ).map((item) => (
@@ -249,6 +263,27 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
                   )}
                 </fieldset>
               ))}
+              <div>
+                <label htmlFor="email" className="block text-sm font-medium text-foreground">
+                  Email <span className="font-normal text-muted-foreground">(opcional)</span>
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  autoComplete="email"
+                  inputMode="email"
+                  placeholder="nombre@correo.es"
+                  aria-invalid={!!errors.email}
+                  aria-describedby={errors.email ? "email-error" : undefined}
+                  {...register("email")}
+                  className="mt-1 block w-full rounded-md border border-input bg-background px-3 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-navy focus:outline-none focus:ring-2 focus:ring-ring"
+                />
+                {errors.email && (
+                  <p id="email-error" className="mt-1 text-xs text-destructive" role="alert">
+                    {errors.email.message}
+                  </p>
+                )}
+              </div>
               <div>
                 <div className="flex items-start gap-2.5">
                   <input

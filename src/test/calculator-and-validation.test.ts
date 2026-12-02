@@ -31,6 +31,7 @@ describe("Spanish lead form validation", () => {
     nombre: "Carlos García",
     telefono: "612 345 678",
     codigo_postal: "47001",
+    municipio: "Valladolid",
     tipo_vivienda: "Casa unifamiliar" as const,
     es_propietario: "Sí",
     tiene_desvan: "Sí",
@@ -54,6 +55,18 @@ describe("Spanish lead form validation", () => {
     expect(leadSchema.safeParse({ ...validBase, codigo_postal: "47a01" }).success).toBe(false);
   });
 
+  it("follows the RES022 qualification sheet (municipio, heating, dwelling type, email)", () => {
+    expect(leadSchema.safeParse({ ...validBase, telefono: "066470678" }).success).toBe(false);
+    expect(leadSchema.safeParse({ ...validBase, municipio: "" }).success).toBe(false);
+    expect(leadSchema.safeParse({ ...validBase, calefaccion: "Sin calefacción" }).success).toBe(true);
+    expect(
+      leadSchema.safeParse({ ...validBase, tipo_vivienda: "Local u oficina (no es vivienda)" }).success,
+    ).toBe(true);
+    expect(leadSchema.safeParse({ ...validBase, email: "" }).success).toBe(true);
+    expect(leadSchema.safeParse({ ...validBase, email: "carlos@correo.es" }).success).toBe(true);
+    expect(leadSchema.safeParse({ ...validBase, email: "carlos@" }).success).toBe(false);
+  });
+
   it("only accepts postal codes from Castilla y León provinces", () => {
     for (const cp of ["05001", "09001", "24001", "34001", "37001", "40001", "42001", "47001", "49001"]) {
       expect(leadSchema.safeParse({ ...validBase, codigo_postal: cp }).success).toBe(true);
@@ -70,6 +83,7 @@ describe("Spanish lead form validation", () => {
         nombre: "Carlos García",
         telefono: "612345678",
         codigo_postal: "47001",
+    municipio: "Valladolid",
       }).success,
     ).toBe(true);
     expect(
@@ -108,6 +122,8 @@ describe("Spanish lead form validation", () => {
       nombre: "Carlos García",
       telefono: "612 345 678",
       codigo_postal: "47001",
+      municipio: "Valladolid",
+      email: null,
       es_propietario: "Sí",
       tipo_vivienda: "Casa unifamiliar",
       tiene_desvan: "Sí",
