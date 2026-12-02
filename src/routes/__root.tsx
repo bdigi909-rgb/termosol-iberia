@@ -134,7 +134,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Insuflamos aislamiento en buhardillas y desvanes no habitables de viviendas unifamiliares en zonas climáticas C, D y E, financiado con CAE.",
+          "Insuflamos aislamiento en buhardillas y desvanes no habitables de viviendas unifamiliares en Castilla y León (zonas climáticas D y E), financiado con CAE.",
       },
       { property: "og:site_name", content: "Termosol Iberia S.L." },
       { property: "og:type", content: "website" },
