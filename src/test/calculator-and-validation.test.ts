@@ -32,15 +32,11 @@ describe("Spanish lead form validation", () => {
     telefono: "612 345 678",
     codigo_postal: "47001",
     municipio: "Valladolid",
-    tipo_vivienda: "Casa unifamiliar" as const,
-    es_propietario: "Sí",
     tiene_desvan: "Sí",
-    acceso_desvan: "Trampilla",
-    aislamiento_existente: "No",
-    anio_construccion: "Antes de 1979",
-    superficie_desvan: "50 – 100 m²",
+    acceso_desvan: "Sí",
+    es_propietario: "Sí",
     calefaccion: "Gas",
-    horario_llamada: "Mañana",
+    anio_construccion: "Antes de 1979",
     consentimiento: true,
   };
 
@@ -55,16 +51,17 @@ describe("Spanish lead form validation", () => {
     expect(leadSchema.safeParse({ ...validBase, codigo_postal: "47a01" }).success).toBe(false);
   });
 
-  it("follows the RES022 qualification sheet (municipio, heating, dwelling type, email)", () => {
+  it("keeps the simplified form (municipio required, no-heating option)", () => {
     expect(leadSchema.safeParse({ ...validBase, telefono: "066470678" }).success).toBe(false);
     expect(leadSchema.safeParse({ ...validBase, municipio: "" }).success).toBe(false);
     expect(leadSchema.safeParse({ ...validBase, calefaccion: "Sin calefacción" }).success).toBe(true);
-    expect(
-      leadSchema.safeParse({ ...validBase, tipo_vivienda: "Local u oficina (no es vivienda)" }).success,
-    ).toBe(true);
-    expect(leadSchema.safeParse({ ...validBase, email: "" }).success).toBe(true);
-    expect(leadSchema.safeParse({ ...validBase, email: "carlos@correo.es" }).success).toBe(true);
-    expect(leadSchema.safeParse({ ...validBase, email: "carlos@" }).success).toBe(false);
+    expect(LEAD_QUESTIONS.map((q) => [q.name, q.kind])).toEqual([
+      ["tiene_desvan", "buttons"],
+      ["acceso_desvan", "buttons"],
+      ["es_propietario", "buttons"],
+      ["calefaccion", "select"],
+      ["anio_construccion", "select"],
+    ]);
   });
 
   it("only accepts postal codes from Castilla y León provinces", () => {
@@ -83,7 +80,7 @@ describe("Spanish lead form validation", () => {
         nombre: "Carlos García",
         telefono: "612345678",
         codigo_postal: "47001",
-    municipio: "Valladolid",
+        municipio: "Valladolid",
       }).success,
     ).toBe(true);
     expect(
@@ -123,16 +120,12 @@ describe("Spanish lead form validation", () => {
       telefono: "612 345 678",
       codigo_postal: "47001",
       municipio: "Valladolid",
-      email: null,
-      es_propietario: "Sí",
-      tipo_vivienda: "Casa unifamiliar",
       tiene_desvan: "Sí",
-      acceso_desvan: "Trampilla",
-      aislamiento_existente: "No",
-      anio_construccion: "Antes de 1979",
-      superficie_desvan: "50 – 100 m²",
+      acceso_desvan: "Sí",
+      es_propietario: "Sí",
       calefaccion: "Gas",
-      horario_llamada: "Mañana",
+      anio_construccion: "Antes de 1979",
+      tipo_vivienda: "No indicado",
       zona_estimada: "E",
       superficie: 100,
       kwh_estimado: 15000,

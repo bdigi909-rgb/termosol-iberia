@@ -37,7 +37,6 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
       telefono: "",
       codigo_postal: "",
       municipio: "",
-      email: "",
       consentimiento: false,
     },
   });
@@ -50,7 +49,9 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
   }, [calculatorState.interacted, calculatorState.yearBand, getFieldState, setValue]);
 
   const continueForm = async () => {
-    if (await trigger(["nombre", "telefono", "codigo_postal", "municipio"], { shouldFocus: true })) {
+    if (
+      await trigger(["nombre", "telefono", "codigo_postal", "municipio"], { shouldFocus: true })
+    ) {
       setStep(2);
       requestAnimationFrame(() => progressRef.current?.focus());
     }
@@ -123,7 +124,12 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
             <>
               {(
                 [
-                  { name: "nombre", label: "Nombre completo", type: "text", autoComplete: "name" },
+                  {
+                    name: "nombre",
+                    label: "Nombre y apellidos",
+                    type: "text",
+                    autoComplete: "name",
+                  },
                   {
                     name: "telefono",
                     label: "Teléfono",
@@ -175,11 +181,7 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
                   )}
                 </div>
               ))}
-              <Button
-                type="submit"
-                variant="cta"
-                className="h-auto w-full py-3"
-              >
+              <Button type="submit" variant="cta" className="h-auto w-full py-3">
                 Continuar <ArrowRight aria-hidden="true" />
               </Button>
             </>
@@ -196,61 +198,86 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
                   <Controller
                     name={question.name}
                     control={control}
-                    render={({ field }) => (
-                      <div
-                        role="radiogroup"
-                        aria-labelledby={`${question.name}-label`}
-                        aria-required="true"
-                        aria-invalid={!!errors[question.name]}
-                        aria-describedby={
-                          errors[question.name] ? `${question.name}-error` : undefined
-                        }
-                        className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2"
-                      >
-                        {question.options.map((option, index) => (
-                          <Button
-                            key={option}
-                            ref={index === 0 ? field.ref : undefined}
-                            type="button"
-                            role="radio"
-                            aria-checked={field.value === option}
-                            tabIndex={
-                              field.value === option || (!field.value && index === 0) ? 0 : -1
-                            }
-                            variant="outline"
-                            onClick={() => field.onChange(option)}
-                            onBlur={field.onBlur}
-                            onKeyDown={(event) => {
-                              const forward =
-                                event.key === "ArrowRight" || event.key === "ArrowDown";
-                              const backward = event.key === "ArrowLeft" || event.key === "ArrowUp";
-                              if (!forward && !backward) return;
-                              event.preventDefault();
-                              const next =
-                                (index + (forward ? 1 : -1) + question.options.length) %
-                                question.options.length;
-                              field.onChange(question.options[next]);
-                              const buttons =
-                                event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
-                                  '[role="radio"]',
-                                );
-                              buttons?.[next]?.focus();
-                            }}
-                            className={`h-auto min-h-12 justify-start whitespace-normal px-3 py-3 text-left text-sm leading-snug shadow-none ${field.value === option ? "border-navy bg-surface-soft text-navy ring-1 ring-navy hover:bg-surface-soft" : "border-border bg-background text-foreground hover:bg-surface-alt"}`}
-                          >
-                            <span
-                              aria-hidden="true"
-                              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${field.value === option ? "border-navy" : "border-input"}`}
+                    render={({ field }) =>
+                      question.kind === "select" ? (
+                        <select
+                          ref={field.ref}
+                          name={field.name}
+                          value={field.value ?? ""}
+                          onChange={(event) => field.onChange(event.target.value || undefined)}
+                          onBlur={field.onBlur}
+                          aria-labelledby={`${question.name}-label`}
+                          aria-required="true"
+                          aria-invalid={!!errors[question.name]}
+                          aria-describedby={
+                            errors[question.name] ? `${question.name}-error` : undefined
+                          }
+                          className={`block w-full rounded-md border bg-background px-3 py-3 text-base focus:border-navy focus:outline-none focus:ring-2 focus:ring-ring ${field.value ? "border-navy text-foreground" : "border-input text-muted-foreground"}`}
+                        >
+                          <option value="">Seleccionar</option>
+                          {question.options.map((option) => (
+                            <option key={option} value={option}>
+                              {option}
+                            </option>
+                          ))}
+                        </select>
+                      ) : (
+                        <div
+                          role="radiogroup"
+                          aria-labelledby={`${question.name}-label`}
+                          aria-required="true"
+                          aria-invalid={!!errors[question.name]}
+                          aria-describedby={
+                            errors[question.name] ? `${question.name}-error` : undefined
+                          }
+                          className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2"
+                        >
+                          {question.options.map((option, index) => (
+                            <Button
+                              key={option}
+                              ref={index === 0 ? field.ref : undefined}
+                              type="button"
+                              role="radio"
+                              aria-checked={field.value === option}
+                              tabIndex={
+                                field.value === option || (!field.value && index === 0) ? 0 : -1
+                              }
+                              variant="outline"
+                              onClick={() => field.onChange(option)}
+                              onBlur={field.onBlur}
+                              onKeyDown={(event) => {
+                                const forward =
+                                  event.key === "ArrowRight" || event.key === "ArrowDown";
+                                const backward =
+                                  event.key === "ArrowLeft" || event.key === "ArrowUp";
+                                if (!forward && !backward) return;
+                                event.preventDefault();
+                                const next =
+                                  (index + (forward ? 1 : -1) + question.options.length) %
+                                  question.options.length;
+                                field.onChange(question.options[next]);
+                                const buttons =
+                                  event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
+                                    '[role="radio"]',
+                                  );
+                                buttons?.[next]?.focus();
+                              }}
+                              className={`h-auto min-h-12 justify-start whitespace-normal px-3 py-3 text-left text-sm leading-snug shadow-none ${field.value === option ? "border-navy bg-surface-soft text-navy ring-1 ring-navy hover:bg-surface-soft" : "border-border bg-background text-foreground hover:bg-surface-alt"}`}
                             >
-                              {field.value === option && (
-                                <span className="h-2 w-2 rounded-full bg-leaf" />
-                              )}
-                            </span>
-                            {option}
-                          </Button>
-                        ))}
-                      </div>
-                    )}
+                              <span
+                                aria-hidden="true"
+                                className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${field.value === option ? "border-navy" : "border-input"}`}
+                              >
+                                {field.value === option && (
+                                  <span className="h-2 w-2 rounded-full bg-leaf" />
+                                )}
+                              </span>
+                              {option}
+                            </Button>
+                          ))}
+                        </div>
+                      )
+                    }
                   />
                   {errors[question.name] && (
                     <p
@@ -263,27 +290,6 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
                   )}
                 </fieldset>
               ))}
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-foreground">
-                  Email <span className="font-normal text-muted-foreground">(opcional)</span>
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  autoComplete="email"
-                  inputMode="email"
-                  placeholder="nombre@correo.es"
-                  aria-invalid={!!errors.email}
-                  aria-describedby={errors.email ? "email-error" : undefined}
-                  {...register("email")}
-                  className="mt-1 block w-full rounded-md border border-input bg-background px-3 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-navy focus:outline-none focus:ring-2 focus:ring-ring"
-                />
-                {errors.email && (
-                  <p id="email-error" className="mt-1 text-xs text-destructive" role="alert">
-                    {errors.email.message}
-                  </p>
-                )}
-              </div>
               <div>
                 <div className="flex items-start gap-2.5">
                   <input
