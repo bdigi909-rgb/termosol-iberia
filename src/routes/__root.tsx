@@ -17,6 +17,8 @@ import { SiteFooter } from "../components/SiteFooter";
 import { WhatsAppButton } from "../components/WhatsAppButton";
 import { CookieBanner } from "../components/CookieBanner";
 import { hasSquareLogo } from "@/lib/brand-assets";
+import { onConsentChange } from "@/lib/consent";
+import { syncMetaPixel } from "@/lib/meta-pixel";
 
 const CONSENT_DEFAULTS_SCRIPT = `window.dataLayer = window.dataLayer || [];
 function gtag() {
@@ -152,9 +154,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      ...(hasSquareLogo
-        ? [{ rel: "icon", href: "/favicon.png", type: "image/png" }]
-        : []),
+      ...(hasSquareLogo ? [{ rel: "icon", href: "/favicon.png", type: "image/png" }] : []),
     ],
     scripts: [{ children: CONSENT_DEFAULTS_SCRIPT }],
   }),
@@ -180,6 +180,12 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  // Meta Pixel loads only after the visitor accepts advertising cookies.
+  useEffect(() => {
+    void syncMetaPixel();
+    return onConsentChange(() => void syncMetaPixel());
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

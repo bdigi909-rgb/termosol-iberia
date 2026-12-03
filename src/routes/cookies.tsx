@@ -5,9 +5,17 @@ export const Route = createFileRoute("/cookies")({
   head: () => ({
     meta: [
       { title: "Política de cookies | Termosol Iberia S.L." },
-      { name: "description", content: "Información sobre el uso de cookies y medición de visitas en Termosol Iberia S.L." },
+      {
+        name: "description",
+        content:
+          "Información sobre el uso de cookies y medición de visitas en Termosol Iberia S.L.",
+      },
       { property: "og:title", content: "Política de cookies | Termosol Iberia S.L." },
-      { property: "og:description", content: "Información sobre el uso de cookies y medición de visitas en Termosol Iberia S.L." },
+      {
+        property: "og:description",
+        content:
+          "Información sobre el uso de cookies y medición de visitas en Termosol Iberia S.L.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -27,6 +35,21 @@ function CookiesPage() {
           En cumplimiento del artículo 22.2 de la LSSI-CE y las directrices de la AEPD, te
           informamos de que este sitio web cuenta visitas sin cookies y, solo si aceptas, mide clics
           en botones y enlaces para mejorar el servicio.
+        </p>
+        <p>
+          Además, solo si aceptas las cookies de publicidad, utilizamos el píxel de Meta (Meta
+          Platforms Ireland Ltd.), que instala cookies como <code>_fbp</code> para medir qué
+          anuncios de Facebook e Instagram generan solicitudes y mostrar nuestra publicidad a
+          personas interesadas. Duración: hasta 90 días. Más información en la{" "}
+          <a
+            href="https://www.facebook.com/privacy/policy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:no-underline"
+          >
+            política de privacidad de Meta
+          </a>
+          .
         </p>
         <p>
           Puedes modificar o retirar tu consentimiento en cualquier momento desde el panel de
