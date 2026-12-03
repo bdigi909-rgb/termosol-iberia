@@ -19,7 +19,10 @@ export function SiteFooter() {
         <div className="space-y-2">
           <p className="text-sm font-semibold">Contacto</p>
           <p className="text-sm text-navy-foreground/80">Teléfono: [Teléfono]</p>
-          <p className="text-sm text-navy-foreground/80">Email: [Email]</p>
+          <p className="text-sm text-navy-foreground/80">Email:{" "}
+            <a href="mailto:contacto@termosoliberia.es" className="hover:text-navy-foreground hover:underline">
+              contacto@termosoliberia.es
+            </a></p>
         </div>
 
         <div className="space-y-2">
