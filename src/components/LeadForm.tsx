@@ -3,8 +3,6 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
-import type { TablesInsert } from "@/integrations/supabase/types";
 import { Button } from "@/components/ui/button";
 import type { CalculatorState } from "@/lib/calculator";
 import {
@@ -16,6 +14,9 @@ import {
 } from "@/lib/lead";
 
 export { leadSchema } from "@/lib/lead";
+
+const LEADS_ENDPOINT =
+  "https://script.google.com/macros/s/AKfycbxlvbGovSsBSN082wJoi_5_PCvnok25h8rScqAc1BD7NmnN1El87vXnjykr92EiOt4c/exec";
 
 export function LeadForm({ calculatorState }: { calculatorState: CalculatorState }) {
   const [step, setStep] = useState<1 | 2>(1);
@@ -60,11 +61,14 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
   const onSubmit = async (data: LeadFormValues) => {
     setSubmitError(null);
     try {
-      // Keep the complete validated payload while generated types await the pending migration.
-      const { error } = await supabase
-        .from("leads")
-        .insert<TablesInsert<"leads">>(leadPayload(data, calculatorState));
-      if (error) throw error;
+      // Google Apps Script web app (Sheet "Solicitudes Termosol Iberia" on termosoliberia@gmail.com).
+      // text/plain + no-cors avoids the CORS preflight that Apps Script does not answer.
+      await fetch(LEADS_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ ...leadPayload(data, calculatorState), source: "web" }),
+      });
       setSubmitted(true);
       requestAnimationFrame(() => progressRef.current?.focus());
     } catch {
