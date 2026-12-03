@@ -33,7 +33,7 @@ function AvisoLegalPage() {
           <li>Domicilio social: [Dirección]</li>
           <li>Inscripción REA: Nº [Nº REA]</li>
           <li>Teléfono: [Teléfono]</li>
-          <li>Correo electrónico: [Email]</li>
+          <li>Correo electrónico: <a href="mailto:contacto@termosoliberia.es" className="underline hover:no-underline">contacto@termosoliberia.es</a></li>
         </ul>
         <p>
           [Texto pendiente de completar por el titular con los datos registrales del Registro

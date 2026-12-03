@@ -27,7 +27,7 @@ function PrivacidadPage() {
           te informamos sobre el tratamiento de tus datos personales:
         </p>
         <ul className="list-disc space-y-1.5 pl-5">
-          <li>Responsable: Termosol Iberia S.L. (CIF [CIF], [Dirección], [Email]).</li>
+          <li>Responsable: Termosol Iberia S.L. (CIF [CIF], [Dirección], <a href="mailto:contacto@termosoliberia.es" className="underline hover:no-underline">contacto@termosoliberia.es</a>).</li>
           <li>
             Finalidad: atender tu solicitud de estudio de elegibilidad CAE y contactar contigo por
             teléfono para preparar un presupuesto sin compromiso.
@@ -39,7 +39,7 @@ function PrivacidadPage() {
           </li>
           <li>
             Derechos: puedes ejercer tus derechos de acceso, rectificación, supresión, oposición,
-            limitación y portabilidad escribiendo a [Email]. También puedes reclamar ante la AEPD
+            limitación y portabilidad escribiendo a <a href="mailto:contacto@termosoliberia.es" className="underline hover:no-underline">contacto@termosoliberia.es</a>. También puedes reclamar ante la AEPD
             (www.aepd.es).
           </li>
         </ul>
