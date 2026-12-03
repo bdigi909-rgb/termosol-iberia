@@ -167,7 +167,12 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
                     required
                     aria-invalid={!!errors[item.name]}
                     aria-describedby={errors[item.name] ? `${item.name}-error` : undefined}
-                    {...register(item.name)}
+                    {...register(item.name, {
+                      // Re-check while typing once an error is shown, so it disappears as soon as the value is fixed.
+                      onChange: () => {
+                        if (getFieldState(item.name).invalid) void trigger(item.name);
+                      },
+                    })}
                     className="mt-1 block w-full rounded-md border border-input bg-background px-3 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-navy focus:outline-none focus:ring-2 focus:ring-ring"
                   />
                   {errors[item.name] && (
