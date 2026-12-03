@@ -5,6 +5,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { CalculatorState } from "@/lib/calculator";
+import { trackLead } from "@/lib/meta-pixel";
 import {
   calculatorYearAnswer,
   LEAD_QUESTIONS,
@@ -70,6 +71,7 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
         body: JSON.stringify({ ...leadPayload(data, calculatorState), source: "web" }),
       });
       setSubmitted(true);
+      trackLead();
       requestAnimationFrame(() => progressRef.current?.focus());
     } catch {
       setSubmitError("No hemos podido enviar tu solicitud. Inténtalo de nuevo en unos momentos.");

@@ -1,14 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import {
-  needsAnswer,
-  onConsentChange,
-  readChoice,
-  saveChoices,
-  type Purpose,
-} from "@/lib/consent";
+import { needsAnswer, onConsentChange, readChoice, saveChoices, type Purpose } from "@/lib/consent";
 
-const PURPOSES: Purpose[] = ["analytics"];
+const PURPOSES: Purpose[] = ["analytics", "advertising"];
 export const OPEN_COOKIE_SETTINGS_EVENT = "open-cookie-settings";
 
 export function openCookieSettings() {
@@ -19,6 +13,7 @@ export function CookieBanner() {
   const [showBanner, setShowBanner] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
+  const [advertisingEnabled, setAdvertisingEnabled] = useState(false);
   const [gpcActive, setGpcActive] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -28,6 +23,7 @@ export function CookieBanner() {
       (navigator as unknown as { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
     setGpcActive(gpc);
     setAnalyticsEnabled(!gpc && readChoice("analytics") === "granted");
+    setAdvertisingEnabled(!gpc && readChoice("advertising") === "granted");
   };
 
   useEffect(() => {
@@ -61,19 +57,22 @@ export function CookieBanner() {
   if (!showBanner) return null;
 
   const handleAcceptAll = () => {
-    saveChoices({ analytics: "granted" });
+    saveChoices({ analytics: "granted", advertising: "granted" });
     setShowBanner(false);
     setShowSettings(false);
   };
 
   const handleRejectAll = () => {
-    saveChoices({ analytics: "denied" });
+    saveChoices({ analytics: "denied", advertising: "denied" });
     setShowBanner(false);
     setShowSettings(false);
   };
 
   const handleSaveSettings = () => {
-    saveChoices({ analytics: analyticsEnabled ? "granted" : "denied" });
+    saveChoices({
+      analytics: analyticsEnabled ? "granted" : "denied",
+      advertising: advertisingEnabled ? "granted" : "denied",
+    });
     setShowBanner(false);
     setShowSettings(false);
   };
@@ -89,8 +88,12 @@ export function CookieBanner() {
       {!showSettings ? (
         <div className="space-y-4">
           <p className="text-sm leading-relaxed text-foreground">
-            Contamos visitas sin cookies. Si aceptas, también medimos clics. Consulta nuestra{" "}
-            <Link to="/privacidad" className="underline underline-offset-2 hover:text-muted-foreground">
+            Contamos visitas sin cookies. Si aceptas, también medimos clics y la eficacia de
+            nuestros anuncios en Facebook e Instagram (píxel de Meta). Consulta nuestra{" "}
+            <Link
+              to="/privacidad"
+              className="underline underline-offset-2 hover:text-muted-foreground"
+            >
               Política de privacidad
             </Link>
             .
@@ -140,7 +143,8 @@ export function CookieBanner() {
 
           {gpcActive && (
             <p className="rounded-md bg-surface-soft px-3 py-2 text-xs text-foreground">
-              Tu navegador tiene activada la señal de privacidad (Global Privacy Control), por lo que la analítica permanece desactivada.
+              Tu navegador tiene activada la señal de privacidad (Global Privacy Control), por lo
+              que la analítica y la publicidad permanecen desactivadas.
             </p>
           )}
 
@@ -152,7 +156,9 @@ export function CookieBanner() {
                   Imprescindibles para el funcionamiento básico del sitio. Siempre activas.
                 </p>
               </div>
-              <span className="shrink-0 text-xs font-medium text-muted-foreground">Siempre activas</span>
+              <span className="shrink-0 text-xs font-medium text-muted-foreground">
+                Siempre activas
+              </span>
             </div>
 
             <div className="flex items-center justify-between gap-4 p-3">
@@ -170,6 +176,29 @@ export function CookieBanner() {
                 disabled={gpcActive}
                 checked={analyticsEnabled}
                 onChange={(e) => setAnalyticsEnabled(e.target.checked)}
+                className="h-4 w-4 shrink-0 accent-navy disabled:opacity-50"
+              />
+            </div>
+
+            <div className="flex items-center justify-between gap-4 p-3">
+              <div>
+                <label
+                  htmlFor="consent-advertising"
+                  className="text-sm font-medium text-foreground"
+                >
+                  Publicidad, píxel de Meta (Facebook e Instagram)
+                </label>
+                <p className="text-xs text-muted-foreground">
+                  Mide qué anuncios generan solicitudes para mostrar nuestra publicidad a personas
+                  interesadas.
+                </p>
+              </div>
+              <input
+                id="consent-advertising"
+                type="checkbox"
+                disabled={gpcActive}
+                checked={advertisingEnabled}
+                onChange={(e) => setAdvertisingEnabled(e.target.checked)}
                 className="h-4 w-4 shrink-0 accent-navy disabled:opacity-50"
               />
             </div>
