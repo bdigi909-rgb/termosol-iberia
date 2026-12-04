@@ -100,8 +100,16 @@ function Index() {
       <section className="bg-surface-soft py-14 text-foreground sm:py-20">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-start lg:gap-12 lg:px-8">
           <div className="lg:col-span-7">
-            <p className="inline-block rounded-full border border-border px-3.5 py-1 text-xs font-medium text-muted-foreground">
-              Castilla y León · Sistema CAE · Real Decreto 36/2023
+            <p className="inline-flex flex-wrap items-center gap-x-2 rounded-full border-2 border-primary bg-background px-4 py-1.5 text-sm font-bold text-primary sm:text-base">
+              <span>Castilla y León</span>
+              <span aria-hidden="true" className="text-amber">
+                ·
+              </span>
+              <span>Sistema CAE</span>
+              <span aria-hidden="true" className="text-amber">
+                ·
+              </span>
+              <span>Real Decreto 36/2023</span>
             </p>
             <h1 className="mt-5 text-4xl font-bold leading-tight sm:text-5xl">
               Aísla tu buhardilla{" "}
@@ -111,8 +119,8 @@ function Index() {
             <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
               Insuflamos aislamiento en buhardillas y desvanes no habitables de viviendas
               unifamiliares de Castilla y León (zonas climáticas D y E). El valor de los
-              Certificados de Ahorro Energético (CAE) financia gran parte o la totalidad de la
-              obra, y te lo confirmamos por escrito antes de empezar.
+              Certificados de Ahorro Energético (CAE) financia gran parte o la totalidad de la obra,
+              y te lo confirmamos por escrito antes de empezar.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
@@ -184,9 +192,8 @@ function Index() {
               Un desván sin aislar es por donde se escapa tu calefacción.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              En una vivienda sin aislar, hasta un 30 % del calor puede perderse por la cubierta.
-              En invierno pagas por calentar el tejado; en verano, el calor entra por el mismo
-              sitio.
+              En una vivienda sin aislar, hasta un 30 % del calor puede perderse por la cubierta. En
+              invierno pagas por calentar el tejado; en verano, el calor entra por el mismo sitio.
             </p>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground">
               Con los inviernos de Castilla y León, aislar la buhardilla es una de las mejoras más
