@@ -73,8 +73,8 @@ const STEPS = [
 
 const TRANSPARENCY_CARDS = [
   {
-    title: "Precio final antes de firmar",
-    body: "El importe que pagas queda fijado en el contrato. Si el ahorro certificado resulta menor, la diferencia es asunto nuestro, no tuyo.",
+    title: "¿Cómo puede costar 1 €?",
+    body: "Las energéticas compran el ahorro que genera tu aislamiento (los CAE). Si tu vivienda cumple los requisitos, ese valor cubre la obra y tú pagas desde 1 €. El importe queda fijado en el contrato antes de empezar.",
   },
   {
     title: "No somos «el Gobierno»",
@@ -121,6 +121,19 @@ function Index() {
               unifamiliares de Castilla y León (zonas climáticas D y E). El valor de los
               Certificados de Ahorro Energético (CAE) financia gran parte o la totalidad de la obra,
               y te lo confirmamos por escrito antes de empezar.
+            </p>
+
+            <div className="mt-6 inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-xl border-2 border-amber bg-background px-5 py-3">
+              <span className="font-display text-3xl font-bold text-primary sm:text-4xl">
+                Desde 1&nbsp;€
+              </span>
+              <span className="text-sm font-semibold text-foreground sm:text-base">
+                si cumples los requisitos del programa CAE*
+              </span>
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">
+              *Importe final confirmado por escrito tras el estudio gratuito, según zona climática,
+              superficie y año de construcción.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
@@ -254,7 +267,7 @@ function Index() {
                 Sin letra pequeña
               </p>
               <h2 className="mt-2 text-3xl font-bold text-foreground sm:text-4xl">
-                Has visto anuncios de «aislamiento por 1 €». Así trabajamos nosotros.
+                ¿Aislamiento desde 1 €? Así funciona, sin letra pequeña.
               </h2>
             </div>
           </div>
