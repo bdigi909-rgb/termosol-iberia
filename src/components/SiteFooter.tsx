@@ -1,11 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { openCookieSettings } from "@/components/CookieBanner";
 import { BrandLogo } from "@/components/BrandLogo";
+import { PROVINCE_LIST } from "@/lib/provinces";
 
 export function SiteFooter() {
   return (
     <footer className="bg-navy text-navy-foreground">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div className="space-y-2">
           <Link to="/" className="inline-block max-w-full">
             <BrandLogo footer />
@@ -23,6 +24,19 @@ export function SiteFooter() {
             <a href="mailto:contacto@termosoliberia.es" className="hover:text-navy-foreground hover:underline">
               contacto@termosoliberia.es
             </a></p>
+        </div>
+
+        <div className="space-y-2">
+          <p className="text-sm font-semibold">Aislamiento de desván por provincia</p>
+          <ul className="space-y-1.5 text-sm text-navy-foreground/80">
+            {PROVINCE_LIST.map((province) => (
+              <li key={province.slug}>
+                <a href={`/${province.slug}`} className="hover:text-navy-foreground hover:underline">
+                  Aislamiento de desván en {province.name}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="space-y-2">

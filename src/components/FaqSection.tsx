@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
-const FAQ_ITEMS = [
+export const FAQ_ITEMS = [
   {
     question: "¿Qué viviendas son elegibles?",
     answer:
