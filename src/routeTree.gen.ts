@@ -10,6 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AislamientoDesvanBurgosRouteImport } from './routes/aislamiento-desvan-burgos'
+import { Route as AislamientoDesvanLeonRouteImport } from './routes/aislamiento-desvan-leon'
+import { Route as AislamientoDesvanPalenciaRouteImport } from './routes/aislamiento-desvan-palencia'
+import { Route as AislamientoDesvanSalamancaRouteImport } from './routes/aislamiento-desvan-salamanca'
+import { Route as AislamientoDesvanValladolidRouteImport } from './routes/aislamiento-desvan-valladolid'
 import { Route as AvisoLegalRouteImport } from './routes/aviso-legal'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as PrivacidadRouteImport } from './routes/privacidad'
@@ -19,6 +24,34 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AislamientoDesvanBurgosRoute = AislamientoDesvanBurgosRouteImport.update({
+  id: '/aislamiento-desvan-burgos',
+  path: '/aislamiento-desvan-burgos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AislamientoDesvanLeonRoute = AislamientoDesvanLeonRouteImport.update({
+  id: '/aislamiento-desvan-leon',
+  path: '/aislamiento-desvan-leon',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AislamientoDesvanPalenciaRoute =
+  AislamientoDesvanPalenciaRouteImport.update({
+    id: '/aislamiento-desvan-palencia',
+    path: '/aislamiento-desvan-palencia',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AislamientoDesvanSalamancaRoute =
+  AislamientoDesvanSalamancaRouteImport.update({
+    id: '/aislamiento-desvan-salamanca',
+    path: '/aislamiento-desvan-salamanca',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AislamientoDesvanValladolidRoute =
+  AislamientoDesvanValladolidRouteImport.update({
+    id: '/aislamiento-desvan-valladolid',
+    path: '/aislamiento-desvan-valladolid',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AvisoLegalRoute = AvisoLegalRouteImport.update({
   id: '/aviso-legal',
   path: '/aviso-legal',
@@ -37,12 +70,22 @@ const PrivacidadRoute = PrivacidadRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aislamiento-desvan-burgos': typeof AislamientoDesvanBurgosRoute
+  '/aislamiento-desvan-leon': typeof AislamientoDesvanLeonRoute
+  '/aislamiento-desvan-palencia': typeof AislamientoDesvanPalenciaRoute
+  '/aislamiento-desvan-salamanca': typeof AislamientoDesvanSalamancaRoute
+  '/aislamiento-desvan-valladolid': typeof AislamientoDesvanValladolidRoute
   '/aviso-legal': typeof AvisoLegalRoute
   '/cookies': typeof CookiesRoute
   '/privacidad': typeof PrivacidadRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aislamiento-desvan-burgos': typeof AislamientoDesvanBurgosRoute
+  '/aislamiento-desvan-leon': typeof AislamientoDesvanLeonRoute
+  '/aislamiento-desvan-palencia': typeof AislamientoDesvanPalenciaRoute
+  '/aislamiento-desvan-salamanca': typeof AislamientoDesvanSalamancaRoute
+  '/aislamiento-desvan-valladolid': typeof AislamientoDesvanValladolidRoute
   '/aviso-legal': typeof AvisoLegalRoute
   '/cookies': typeof CookiesRoute
   '/privacidad': typeof PrivacidadRoute
@@ -50,20 +93,58 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aislamiento-desvan-burgos': typeof AislamientoDesvanBurgosRoute
+  '/aislamiento-desvan-leon': typeof AislamientoDesvanLeonRoute
+  '/aislamiento-desvan-palencia': typeof AislamientoDesvanPalenciaRoute
+  '/aislamiento-desvan-salamanca': typeof AislamientoDesvanSalamancaRoute
+  '/aislamiento-desvan-valladolid': typeof AislamientoDesvanValladolidRoute
   '/aviso-legal': typeof AvisoLegalRoute
   '/cookies': typeof CookiesRoute
   '/privacidad': typeof PrivacidadRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/aviso-legal' | '/cookies' | '/privacidad'
+  fullPaths:
+    | '/'
+    | '/aislamiento-desvan-burgos'
+    | '/aislamiento-desvan-leon'
+    | '/aislamiento-desvan-palencia'
+    | '/aislamiento-desvan-salamanca'
+    | '/aislamiento-desvan-valladolid'
+    | '/aviso-legal'
+    | '/cookies'
+    | '/privacidad'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/aviso-legal' | '/cookies' | '/privacidad'
-  id: '__root__' | '/' | '/aviso-legal' | '/cookies' | '/privacidad'
+  to:
+    | '/'
+    | '/aislamiento-desvan-burgos'
+    | '/aislamiento-desvan-leon'
+    | '/aislamiento-desvan-palencia'
+    | '/aislamiento-desvan-salamanca'
+    | '/aislamiento-desvan-valladolid'
+    | '/aviso-legal'
+    | '/cookies'
+    | '/privacidad'
+  id:
+    | '__root__'
+    | '/'
+    | '/aislamiento-desvan-burgos'
+    | '/aislamiento-desvan-leon'
+    | '/aislamiento-desvan-palencia'
+    | '/aislamiento-desvan-salamanca'
+    | '/aislamiento-desvan-valladolid'
+    | '/aviso-legal'
+    | '/cookies'
+    | '/privacidad'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AislamientoDesvanBurgosRoute: typeof AislamientoDesvanBurgosRoute
+  AislamientoDesvanLeonRoute: typeof AislamientoDesvanLeonRoute
+  AislamientoDesvanPalenciaRoute: typeof AislamientoDesvanPalenciaRoute
+  AislamientoDesvanSalamancaRoute: typeof AislamientoDesvanSalamancaRoute
+  AislamientoDesvanValladolidRoute: typeof AislamientoDesvanValladolidRoute
   AvisoLegalRoute: typeof AvisoLegalRoute
   CookiesRoute: typeof CookiesRoute
   PrivacidadRoute: typeof PrivacidadRoute
@@ -76,6 +157,41 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aislamiento-desvan-burgos': {
+      id: '/aislamiento-desvan-burgos'
+      path: '/aislamiento-desvan-burgos'
+      fullPath: '/aislamiento-desvan-burgos'
+      preLoaderRoute: typeof AislamientoDesvanBurgosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aislamiento-desvan-leon': {
+      id: '/aislamiento-desvan-leon'
+      path: '/aislamiento-desvan-leon'
+      fullPath: '/aislamiento-desvan-leon'
+      preLoaderRoute: typeof AislamientoDesvanLeonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aislamiento-desvan-palencia': {
+      id: '/aislamiento-desvan-palencia'
+      path: '/aislamiento-desvan-palencia'
+      fullPath: '/aislamiento-desvan-palencia'
+      preLoaderRoute: typeof AislamientoDesvanPalenciaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aislamiento-desvan-salamanca': {
+      id: '/aislamiento-desvan-salamanca'
+      path: '/aislamiento-desvan-salamanca'
+      fullPath: '/aislamiento-desvan-salamanca'
+      preLoaderRoute: typeof AislamientoDesvanSalamancaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aislamiento-desvan-valladolid': {
+      id: '/aislamiento-desvan-valladolid'
+      path: '/aislamiento-desvan-valladolid'
+      fullPath: '/aislamiento-desvan-valladolid'
+      preLoaderRoute: typeof AislamientoDesvanValladolidRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/aviso-legal': {
@@ -104,6 +220,11 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AislamientoDesvanBurgosRoute: AislamientoDesvanBurgosRoute,
+  AislamientoDesvanLeonRoute: AislamientoDesvanLeonRoute,
+  AislamientoDesvanPalenciaRoute: AislamientoDesvanPalenciaRoute,
+  AislamientoDesvanSalamancaRoute: AislamientoDesvanSalamancaRoute,
+  AislamientoDesvanValladolidRoute: AislamientoDesvanValladolidRoute,
   AvisoLegalRoute: AvisoLegalRoute,
   CookiesRoute: CookiesRoute,
   PrivacidadRoute: PrivacidadRoute,
