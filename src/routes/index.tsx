@@ -7,13 +7,24 @@ import { FaqSection } from "@/components/FaqSection";
 import { Photo } from "@/components/Photo";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import { calculateEstimatedKwh, type CalculatorState } from "@/lib/calculator";
-import { hasSquareLogo, squareLogoUrl } from "@/lib/brand-assets";
+import { FAQ_ITEMS } from "@/components/FaqSection";
+import { BUSINESS_JSON_LD, canonicalLinks, jsonLdScript, ogUrlMeta } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 
 const PAGE_TITLE =
-  "Aislamiento de buhardillas en Castilla y León financiado con CAE | Termosol Iberia";
+  "Aislar desván o buhardilla en Castilla y León con CAE | Termosol Iberia";
 const PAGE_DESCRIPTION =
-  "Insuflamos aislamiento en buhardillas y desvanes no habitables de viviendas unifamiliares en Castilla y León (zonas climáticas D y E). Financiado con Certificados de Ahorro Energético (CAE).";
+  "Aísla tu desván o buhardilla en un día. Insuflamos aislamiento en desvanes no habitables de viviendas unifamiliares en Castilla y León (zonas D y E), financiado con Certificados de Ahorro Energético (CAE).";
+
+const FAQ_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ_ITEMS.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
+};
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -23,14 +34,10 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: PAGE_TITLE },
       { property: "og:description", content: PAGE_DESCRIPTION },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      ...(hasSquareLogo
-        ? [
-            { property: "og:image", content: squareLogoUrl },
-            { name: "twitter:image", content: squareLogoUrl },
-          ]
-        : []),
+      ogUrlMeta("/"),
     ],
+    links: canonicalLinks("/"),
+    scripts: [jsonLdScript(BUSINESS_JSON_LD), jsonLdScript(FAQ_JSON_LD)],
   }),
   component: Index,
 });
@@ -112,12 +119,12 @@ function Index() {
               <span>Real Decreto 36/2023</span>
             </p>
             <h1 className="mt-5 text-4xl font-bold leading-tight sm:text-5xl">
-              Aísla tu buhardilla{" "}
+              Aísla tu desván o buhardilla{" "}
               <span className="bg-amber px-1 text-amber-foreground">en un día</span> y deja de
               calentar el tejado.
             </h1>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Insuflamos aislamiento en buhardillas y desvanes no habitables de viviendas
+              Insuflamos aislamiento en desvanes y buhardillas no habitables de viviendas
               unifamiliares de Castilla y León (zonas climáticas D y E). El valor de los
               Certificados de Ahorro Energético (CAE) financia gran parte o la totalidad de la obra,
               y te lo confirmamos por escrito antes de empezar.
@@ -209,7 +216,7 @@ function Index() {
               invierno pagas por calentar el tejado; en verano, el calor entra por el mismo sitio.
             </p>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-              Con los inviernos de Castilla y León, aislar la buhardilla es una de las mejoras más
+              Con los inviernos de Castilla y León, aislar el desván o la buhardilla es una de las mejoras más
               rentables de una casa: se hace en un día y sin obras en las habitaciones.
             </p>
           </div>

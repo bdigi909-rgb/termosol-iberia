@@ -19,6 +19,7 @@ import { CookieBanner } from "../components/CookieBanner";
 import { hasSquareLogo } from "@/lib/brand-assets";
 import { onConsentChange } from "@/lib/consent";
 import { syncMetaPixel } from "@/lib/meta-pixel";
+import { OG_IMAGE_URL } from "@/lib/seo";
 
 const CONSENT_DEFAULTS_SCRIPT = `window.dataLayer = window.dataLayer || [];
 function gtag() {
@@ -142,6 +143,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "es_ES" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: OG_IMAGE_URL },
+      { name: "twitter:image", content: OG_IMAGE_URL },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

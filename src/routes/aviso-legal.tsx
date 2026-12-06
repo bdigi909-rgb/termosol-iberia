@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { canonicalLinks, ogUrlMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/aviso-legal")({
   head: () => ({
@@ -9,7 +10,9 @@ export const Route = createFileRoute("/aviso-legal")({
       { property: "og:description", content: "Aviso legal y datos identificativos de Termosol Iberia S.L." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ogUrlMeta("/aviso-legal"),
     ],
+    links: canonicalLinks("/aviso-legal"),
   }),
   component: AvisoLegalPage,
 });

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { canonicalLinks, ogUrlMeta } from "@/lib/seo";
 import { openCookieSettings } from "@/components/CookieBanner";
 
 export const Route = createFileRoute("/cookies")({
@@ -18,7 +19,9 @@ export const Route = createFileRoute("/cookies")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ogUrlMeta("/cookies"),
     ],
+    links: canonicalLinks("/cookies"),
   }),
   component: CookiesPage,
 });

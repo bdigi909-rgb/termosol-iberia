@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { canonicalLinks, ogUrlMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/privacidad")({
   head: () => ({
@@ -9,7 +10,9 @@ export const Route = createFileRoute("/privacidad")({
       { property: "og:description", content: "Información sobre protección de datos (RGPD y LOPDGDD) de Termosol Iberia S.L." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ogUrlMeta("/privacidad"),
     ],
+    links: canonicalLinks("/privacidad"),
   }),
   component: PrivacidadPage,
 });
