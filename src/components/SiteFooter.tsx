@@ -19,7 +19,9 @@ export function SiteFooter() {
 
         <div className="space-y-2">
           <p className="text-sm font-semibold">Contacto</p>
-          <p className="text-sm text-navy-foreground/80">Teléfono: [Teléfono]</p>
+          <p className="text-sm text-navy-foreground/80">Teléfono:{" "}
+            <a href="tel:+34930414220" className="hover:text-navy-foreground hover:underline">+34 930 414 220</a>
+          </p>
           <p className="text-sm text-navy-foreground/80">Email:{" "}
             <a href="mailto:contacto@termosoliberia.es" className="hover:text-navy-foreground hover:underline">
               contacto@termosoliberia.es
