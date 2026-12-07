@@ -22,6 +22,7 @@ export const BUSINESS_JSON_LD = {
   logo: OG_IMAGE_URL,
   image: OG_IMAGE_URL,
   email: "contacto@termosoliberia.es",
+  telephone: "+34 930 414 220",
   description:
     "Aislamiento insuflado de desvanes y buhardillas no habitables en viviendas de Castilla y León, financiado con Certificados de Ahorro Energético (CAE).",
   areaServed: {
