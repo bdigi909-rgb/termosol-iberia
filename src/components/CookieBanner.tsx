@@ -83,45 +83,44 @@ export function CookieBanner() {
       tabIndex={-1}
       role="region"
       aria-label="Preferencias de privacidad"
-      className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-2xl rounded-lg border border-border bg-card p-5 text-card-foreground shadow-lg outline-none sm:inset-x-6"
+      className={`fixed z-50 border-border bg-card text-card-foreground shadow-lg outline-none ${showSettings ? "inset-x-4 bottom-4 mx-auto max-w-2xl rounded-lg border p-5 sm:inset-x-6" : "inset-x-0 bottom-0 border-t px-4 py-2.5 sm:px-6"}`}
     >
       {!showSettings ? (
-        <div className="space-y-4">
-          <p className="text-sm leading-relaxed text-foreground">
-            Contamos visitas sin cookies. Si aceptas, también medimos clics y la eficacia de
-            nuestros anuncios en Facebook e Instagram (píxel de Meta). Consulta nuestra{" "}
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+          <p className="text-xs leading-snug text-foreground sm:flex-1">
+            Usamos cookies para medir nuestros anuncios (píxel de Meta).{" "}
             <Link
               to="/privacidad"
               className="underline underline-offset-2 hover:text-muted-foreground"
             >
-              Política de privacidad
+              Privacidad
             </Link>
-            .
-          </p>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onClick={handleAcceptAll}
-              className="flex-1 rounded-md bg-navy px-4 py-2.5 text-sm font-semibold text-navy-foreground transition-opacity hover:opacity-90 sm:flex-none"
-            >
-              Aceptar todo
-            </button>
-            <button
-              type="button"
-              onClick={handleRejectAll}
-              className="flex-1 rounded-md bg-navy px-4 py-2.5 text-sm font-semibold text-navy-foreground transition-opacity hover:opacity-90 sm:flex-none"
-            >
-              Rechazar todo
-            </button>
+            {" · "}
             <button
               type="button"
               onClick={() => {
                 syncState();
                 setShowSettings(true);
               }}
-              className="w-full rounded-md border border-border px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-soft sm:ml-auto sm:w-auto"
+              className="underline underline-offset-2 hover:text-muted-foreground"
             >
-              Configurar cookies
+              Configurar
+            </button>
+          </p>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={handleAcceptAll}
+              className="flex-1 rounded-md bg-navy px-3 py-1.5 text-xs font-semibold text-navy-foreground transition-opacity hover:opacity-90 sm:flex-none"
+            >
+              Aceptar
+            </button>
+            <button
+              type="button"
+              onClick={handleRejectAll}
+              className="flex-1 rounded-md bg-navy px-3 py-1.5 text-xs font-semibold text-navy-foreground transition-opacity hover:opacity-90 sm:flex-none"
+            >
+              Rechazar
             </button>
           </div>
         </div>
