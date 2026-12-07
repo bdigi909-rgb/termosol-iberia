@@ -35,7 +35,7 @@ function AvisoLegalPage() {
           <li>CIF: [CIF]</li>
           <li>Domicilio social: [Dirección]</li>
           <li>Inscripción REA: Nº [Nº REA]</li>
-          <li>Teléfono: [Teléfono]</li>
+          <li>Teléfono: <a href="tel:+34930414220" className="underline hover:no-underline">+34 930 414 220</a></li>
           <li>Correo electrónico: <a href="mailto:contacto@termosoliberia.es" className="underline hover:no-underline">contacto@termosoliberia.es</a></li>
         </ul>
         <p>
