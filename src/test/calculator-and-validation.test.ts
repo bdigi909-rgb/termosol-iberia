@@ -129,8 +129,10 @@ describe("Spanish lead form validation", () => {
       zona_estimada: "E",
       superficie: 100,
       kwh_estimado: 15000,
+      medicion_meta: false,
       source: "landing",
     });
+    expect(leadPayload({ ...parsed, medicion_meta: true }, state).medicion_meta).toBe(true);
     expect(leadPayload(parsed, { ...state, interacted: false })).toMatchObject({
       zona_estimada: null,
       superficie: null,
