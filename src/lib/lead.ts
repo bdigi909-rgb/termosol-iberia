@@ -67,12 +67,14 @@ export const leadSchema = contactSchema.extend({
   consentimiento: z
     .boolean()
     .refine((value) => value === true, "Debes aceptar la política de privacidad."),
+  // Opcional: permite enviar a Meta, cifrados, los datos de esta solicitud para medir los anuncios.
+  medicion_meta: z.boolean().optional(),
 });
 
 export type LeadFormValues = z.infer<typeof leadSchema>;
 export type QuestionName = Exclude<
   keyof LeadFormValues,
-  keyof z.infer<typeof contactSchema> | "consentimiento"
+  keyof z.infer<typeof contactSchema> | "consentimiento" | "medicion_meta"
 >;
 
 export const LEAD_QUESTIONS: {
@@ -125,9 +127,10 @@ export function calculatorYearAnswer(state: CalculatorState) {
 }
 
 export function leadPayload(data: LeadFormValues, state: CalculatorState) {
-  const { consentimiento: _consent, ...answers } = data;
+  const { consentimiento: _consent, medicion_meta, ...answers } = data;
   return {
     ...answers,
+    medicion_meta: medicion_meta === true,
     // Columna obligatoria en la tabla existente; ya no se pregunta en el formulario.
     tipo_vivienda: "No indicado",
     zona_estimada: state.interacted ? state.zone : null,

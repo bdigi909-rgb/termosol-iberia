@@ -59,6 +59,20 @@ export async function syncMetaPixel() {
 }
 
 /** Conversion used by the Meta campaign: one per form submission. */
-export function trackLead() {
-  if (loaded && !revoked) window.fbq?.("track", "Lead");
+export function trackLead(eventId?: string) {
+  if (loaded && !revoked) {
+    window.fbq?.("track", "Lead", {}, eventId ? { eventID: eventId } : undefined);
+  }
+}
+
+/** Unique id shared by the pixel and the Conversions API so Meta counts a lead only once. */
+export function newLeadEventId() {
+  return `lead-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+/** Meta click id (fbc), built from the fbclid in the landing URL. No cookie is read or written. */
+export function currentFbc() {
+  if (typeof window === "undefined") return undefined;
+  const fbclid = new URLSearchParams(window.location.search).get("fbclid");
+  return fbclid ? `fb.1.${Date.now()}.${fbclid}` : undefined;
 }
