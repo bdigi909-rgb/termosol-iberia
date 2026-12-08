@@ -5,7 +5,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { CalculatorState } from "@/lib/calculator";
-import { trackLead } from "@/lib/meta-pixel";
+import { currentFbc, newLeadEventId, trackLead } from "@/lib/meta-pixel";
 import {
   calculatorYearAnswer,
   LEAD_QUESTIONS,
@@ -40,6 +40,7 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
       codigo_postal: "",
       municipio: "",
       consentimiento: false,
+      medicion_meta: false,
     },
   });
 
@@ -61,6 +62,15 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
 
   const onSubmit = async (data: LeadFormValues) => {
     setSubmitError(null);
+    const eventId = newLeadEventId();
+    const meta = data.medicion_meta
+      ? {
+          meta_event_id: eventId,
+          meta_fbc: currentFbc(),
+          meta_url: window.location.href,
+          meta_ua: navigator.userAgent,
+        }
+      : {};
     try {
       // Google Apps Script web app (Sheet "Solicitudes Termosol Iberia" on termosoliberia@gmail.com).
       // text/plain + no-cors avoids the CORS preflight that Apps Script does not answer.
@@ -68,10 +78,10 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
         method: "POST",
         mode: "no-cors",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ ...leadPayload(data, calculatorState), source: "web" }),
+        body: JSON.stringify({ ...leadPayload(data, calculatorState), ...meta, source: "web" }),
       });
       setSubmitted(true);
-      trackLead();
+      trackLead(eventId);
       requestAnimationFrame(() => progressRef.current?.focus());
     } catch {
       setSubmitError("No hemos podido enviar tu solicitud. Inténtalo de nuevo en unos momentos.");
@@ -335,6 +345,18 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
                     {errors.consentimiento.message}
                   </p>
                 )}
+              </div>
+              <div className="flex items-start gap-2.5">
+                <input
+                  id="medicion_meta"
+                  type="checkbox"
+                  {...register("medicion_meta")}
+                  className="mt-0.5 h-5 w-5 shrink-0 rounded border-input accent-navy"
+                />
+                <label htmlFor="medicion_meta" className="text-xs leading-relaxed text-muted-foreground">
+                  (Opcional) Acepto que Termosol Iberia comparta con Meta, de forma cifrada, mi
+                  teléfono y código postal para medir la eficacia de sus anuncios.
+                </label>
               </div>
               {submitError && (
                 <p
