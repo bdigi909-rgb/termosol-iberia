@@ -37,6 +37,17 @@ function PrivacidadPage() {
           </li>
           <li>Legitimación: consentimiento expreso del interesado (art. 6.1.a RGPD).</li>
           <li>
+            Medición de anuncios (opcional): solo si marcas la casilla correspondiente del
+            formulario, enviamos a Meta Platforms Ireland Ltd., cifrados (hash SHA-256), tu
+            teléfono, código postal, municipio y nombre, junto con el identificador del clic en el
+            anuncio, para medir la eficacia de nuestras campañas (API de Conversiones de Meta).
+            Puedes retirar este consentimiento en cualquier momento escribiendo a{" "}
+            <a href="mailto:contacto@termosoliberia.es" className="underline hover:no-underline">
+              contacto@termosoliberia.es
+            </a>
+            .
+          </li>
+          <li>
             Conservación: durante el tiempo necesario para atender la solicitud y cumplir las
             obligaciones legales aplicables.
           </li>
