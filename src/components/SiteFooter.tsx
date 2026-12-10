@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { openCookieSettings } from "@/components/CookieBanner";
 import { BrandLogo } from "@/components/BrandLogo";
 import { PROVINCE_LIST } from "@/lib/provinces";
+import { COMPANY } from "@/lib/company";
 
 export function SiteFooter() {
   return (
@@ -11,10 +12,16 @@ export function SiteFooter() {
           <Link to="/" className="inline-block max-w-full">
             <BrandLogo footer />
           </Link>
-          <p className="text-sm text-navy-foreground/80">CIF [CIF] · [Dirección]</p>
           <p className="text-sm text-navy-foreground/80">
-            Empresa instaladora inscrita en el REA nº [Nº REA]
+            {[COMPANY.name, COMPANY.cif && `CIF ${COMPANY.cif}`, COMPANY.address]
+              .filter(Boolean)
+              .join(" · ")}
           </p>
+          {COMPANY.rea && (
+            <p className="text-sm text-navy-foreground/80">
+              Empresa instaladora inscrita en el REA nº {COMPANY.rea}
+            </p>
+          )}
         </div>
 
         <div className="space-y-2">
