@@ -51,11 +51,9 @@ export const contactSchema = z.object({
     .max(80, "Máximo 80 caracteres."),
 });
 
-// Formulario simplificado (decisión del cliente): solo los datos esenciales.
-// El resto (tipo de vivienda, aislamiento, superficie…) se pregunta por teléfono.
+// Formulario simplificado (decisión del cliente, dic. 2026): propietario, calefacción y año.
+// El desván, el acceso y el resto se comprueban por teléfono.
 export const leadSchema = contactSchema.extend({
-  tiene_desvan: z.enum(["Sí", "No", "No estoy seguro"], { error: "Selecciona una opción." }),
-  acceso_desvan: z.enum(["Sí", "No", "No lo sé"], { error: "Selecciona una opción." }),
   es_propietario: z.enum(["Sí", "No"], { error: "Selecciona una opción." }),
   calefaccion: z.enum(
     ["Gas", "Gasóleo", "Eléctrica", "Leña o pellets", "Bomba de calor", "Otra", "Sin calefacción"],
@@ -84,18 +82,6 @@ export const LEAD_QUESTIONS: {
   /** "buttons" para respuestas cortas (un clic), "select" para listas largas. */
   kind: "buttons" | "select";
 }[] = [
-  {
-    name: "tiene_desvan",
-    label: "¿Tienes un desván o buhardilla sin uso como vivienda?",
-    options: leadSchema.shape.tiene_desvan.options,
-    kind: "buttons",
-  },
-  {
-    name: "acceso_desvan",
-    label: "¿Se puede acceder al desván (trampilla, escalera…)?",
-    options: leadSchema.shape.acceso_desvan.options,
-    kind: "buttons",
-  },
   {
     name: "es_propietario",
     label: "¿Eres el propietario de la vivienda?",
