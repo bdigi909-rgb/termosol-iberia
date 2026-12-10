@@ -32,8 +32,6 @@ describe("Spanish lead form validation", () => {
     telefono: "612 345 678",
     codigo_postal: "47001",
     municipio: "Valladolid",
-    tiene_desvan: "Sí",
-    acceso_desvan: "Sí",
     es_propietario: "Sí",
     calefaccion: "Gas",
     anio_construccion: "Antes de 1979",
@@ -56,8 +54,6 @@ describe("Spanish lead form validation", () => {
     expect(leadSchema.safeParse({ ...validBase, municipio: "" }).success).toBe(false);
     expect(leadSchema.safeParse({ ...validBase, calefaccion: "Sin calefacción" }).success).toBe(true);
     expect(LEAD_QUESTIONS.map((q) => [q.name, q.kind])).toEqual([
-      ["tiene_desvan", "buttons"],
-      ["acceso_desvan", "buttons"],
       ["es_propietario", "buttons"],
       ["calefaccion", "select"],
       ["anio_construccion", "select"],
@@ -120,8 +116,6 @@ describe("Spanish lead form validation", () => {
       telefono: "612 345 678",
       codigo_postal: "47001",
       municipio: "Valladolid",
-      tiene_desvan: "Sí",
-      acceso_desvan: "Sí",
       es_propietario: "Sí",
       calefaccion: "Gas",
       anio_construccion: "Antes de 1979",
