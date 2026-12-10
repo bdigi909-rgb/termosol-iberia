@@ -8,6 +8,7 @@ import { Photo } from "@/components/Photo";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import { calculateEstimatedKwh, type CalculatorState } from "@/lib/calculator";
 import { FAQ_ITEMS } from "@/components/FaqSection";
+import { COMPANY } from "@/lib/company";
 import { BUSINESS_JSON_LD, canonicalLinks, jsonLdScript, ogUrlMeta } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 
@@ -49,7 +50,9 @@ const HERO_CHECKS = [
 ];
 
 const TRUST_ITEMS = [
-  { icon: Building2, text: "Empresa inscrita en el REA — Nº [Nº REA]" },
+  ...(COMPANY.rea
+    ? [{ icon: Building2, text: `Empresa instaladora inscrita en el REA — Nº ${COMPANY.rea}` }]
+    : []),
   { icon: ShieldCheck, text: "Ahorro verificado por verificador acreditado ENAC" },
   { icon: Clock, text: "1 día de instalación, sin escombros ni mudanzas" },
   { icon: MapPin, text: "Trabajamos en Castilla y León — zonas climáticas D y E" },

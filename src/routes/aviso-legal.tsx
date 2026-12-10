@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { canonicalLinks, ogUrlMeta } from "@/lib/seo";
+import { COMPANY } from "@/lib/company";
 
 export const Route = createFileRoute("/aviso-legal")({
   head: () => ({
@@ -32,15 +33,21 @@ function AvisoLegalPage() {
         </p>
         <ul className="list-disc space-y-1.5 pl-5">
           <li>Titular: Termosol Iberia S.L.</li>
-          <li>CIF: [CIF]</li>
-          <li>Domicilio social: [Dirección]</li>
-          <li>Inscripción REA: Nº [Nº REA]</li>
+          {COMPANY.cif && <li>CIF: {COMPANY.cif}</li>}
+          {COMPANY.address && <li>Domicilio social: {COMPANY.address}</li>}
+          {COMPANY.rea && <li>Inscripción REA: Nº {COMPANY.rea}</li>}
           <li>Teléfono: <a href="tel:+34930414220" className="underline hover:no-underline">+34 930 414 220</a></li>
           <li>Correo electrónico: <a href="mailto:contacto@termosoliberia.es" className="underline hover:no-underline">contacto@termosoliberia.es</a></li>
         </ul>
         <p>
-          [Texto pendiente de completar por el titular con los datos registrales del Registro
-          Mercantil y las condiciones de uso del sitio web.]
+          El acceso a este sitio web es gratuito y atribuye la condición de usuario. La información
+          publicada tiene carácter informativo: el importe final de cada actuación y la financiación
+          mediante Certificados de Ahorro Energético se confirman por escrito tras el estudio
+          gratuito de la vivienda. Para cualquier consulta, puedes escribirnos a{" "}
+          <a href={`mailto:${COMPANY.email}`} className="underline hover:no-underline">
+            {COMPANY.email}
+          </a>
+          .
         </p>
       </div>
     </main>

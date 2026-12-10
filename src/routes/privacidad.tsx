@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { canonicalLinks, ogUrlMeta } from "@/lib/seo";
+import { COMPANY } from "@/lib/company";
 
 export const Route = createFileRoute("/privacidad")({
   head: () => ({
@@ -30,7 +31,7 @@ function PrivacidadPage() {
           te informamos sobre el tratamiento de tus datos personales:
         </p>
         <ul className="list-disc space-y-1.5 pl-5">
-          <li>Responsable: Termosol Iberia S.L. (CIF [CIF], [Dirección], <a href="mailto:contacto@termosoliberia.es" className="underline hover:no-underline">contacto@termosoliberia.es</a>).</li>
+          <li>Responsable: Termosol Iberia S.L. ({[COMPANY.cif && `CIF ${COMPANY.cif}`, COMPANY.address].filter(Boolean).map((v) => `${v}, `).join("")}<a href="mailto:contacto@termosoliberia.es" className="underline hover:no-underline">contacto@termosoliberia.es</a>).</li>
           <li>
             Finalidad: atender tu solicitud de estudio de elegibilidad CAE y contactar contigo por
             teléfono para preparar un presupuesto sin compromiso.
