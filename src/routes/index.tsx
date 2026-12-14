@@ -13,9 +13,9 @@ import { BUSINESS_JSON_LD, canonicalLinks, jsonLdScript, ogUrlMeta } from "@/lib
 import { Button } from "@/components/ui/button";
 
 const PAGE_TITLE =
-  "Aislar desván o buhardilla en Castilla y León con CAE | Termosol Iberia";
+  "Aislar desván o buhardilla financiado con CAE | Termosol Iberia";
 const PAGE_DESCRIPTION =
-  "Aísla tu desván o buhardilla en un día. Insuflamos aislamiento en desvanes no habitables de viviendas unifamiliares en Castilla y León (zonas D y E), financiado con Certificados de Ahorro Energético (CAE).";
+  "Aísla tu desván o buhardilla en un día. Insuflamos aislamiento en desvanes no habitables de viviendas unifamiliares de Castilla y León, La Rioja, Navarra, Álava, Aragón y Castilla-La Mancha (zonas D y E), financiado con Certificados de Ahorro Energético (CAE).";
 
 const FAQ_JSON_LD = {
   "@context": "https://schema.org",
@@ -55,7 +55,7 @@ const TRUST_ITEMS = [
     : []),
   { icon: ShieldCheck, text: "Ahorro verificado por verificador acreditado ENAC" },
   { icon: Clock, text: "1 día de instalación, sin escombros ni mudanzas" },
-  { icon: MapPin, text: "Trabajamos en Castilla y León — zonas climáticas D y E" },
+  { icon: MapPin, text: "Castilla y León, La Rioja, Navarra, Álava, Huesca, Teruel, Cuenca y Guadalajara — zonas D y E" },
 ];
 
 const STEPS = [
@@ -111,7 +111,7 @@ function Index() {
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-start lg:gap-12 lg:px-8">
           <div className="lg:col-span-7">
             <p className="inline-flex flex-wrap items-center gap-x-2 rounded-full border-2 border-primary bg-background px-4 py-1.5 text-sm font-bold text-primary sm:text-base">
-              <span>Castilla y León</span>
+              <span>Zonas climáticas D y E</span>
               <span aria-hidden="true" className="text-amber">
                 ·
               </span>
@@ -128,7 +128,8 @@ function Index() {
             </h1>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
               Insuflamos aislamiento en desvanes y buhardillas no habitables de viviendas
-              unifamiliares de Castilla y León (zonas climáticas D y E). El valor de los
+              unifamiliares de Castilla y León, La Rioja, Navarra, Álava, Huesca, Teruel, Cuenca y
+              Guadalajara (zonas climáticas D y E). El valor de los
               Certificados de Ahorro Energético (CAE) financia gran parte o la totalidad de la obra,
               y te lo confirmamos por escrito antes de empezar.
             </p>
@@ -219,7 +220,7 @@ function Index() {
               invierno pagas por calentar el tejado; en verano, el calor entra por el mismo sitio.
             </p>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-              Con los inviernos de Castilla y León, aislar el desván o la buhardilla es una de las mejoras más
+              Con inviernos tan fríos como los de nuestra zona, aislar el desván o la buhardilla es una de las mejoras más
               rentables de una casa: se hace en un día y sin obras en las habitaciones.
             </p>
           </div>

@@ -137,7 +137,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Insuflamos aislamiento en buhardillas y desvanes no habitables de viviendas unifamiliares en Castilla y León (zonas climáticas D y E), financiado con CAE.",
+          "Insuflamos aislamiento en buhardillas y desvanes no habitables de viviendas unifamiliares de Castilla y León, La Rioja, Navarra, Álava, Aragón y Castilla-La Mancha (zonas D y E), financiado con CAE.",
       },
       { property: "og:site_name", content: "Termosol Iberia S.L." },
       { property: "og:type", content: "website" },
@@ -172,6 +172,14 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="es">
       <head>
         <HeadContent />
+        {/* Vercel Web Analytics: cuenta visitas sin cookies (solo activo en el dominio de Vercel). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };",
+          }}
+        />
+        <script defer src="/_vercel/insights/script.js" />
       </head>
       <body>
         {children}
