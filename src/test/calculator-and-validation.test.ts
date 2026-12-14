@@ -60,11 +60,14 @@ describe("Spanish lead form validation", () => {
     ]);
   });
 
-  it("only accepts postal codes from Castilla y León provinces", () => {
-    for (const cp of ["05001", "09001", "24001", "34001", "37001", "40001", "42001", "47001", "49001"]) {
+  it("only accepts postal codes from the served provinces", () => {
+    for (const cp of [
+      "05001", "09001", "24001", "34001", "37001", "40001", "42001", "47001", "49001",
+      "26001", "31001", "01001", "22001", "44001", "16001", "19001",
+    ]) {
       expect(leadSchema.safeParse({ ...validBase, codigo_postal: cp }).success).toBe(true);
     }
-    for (const cp of ["28001", "08001", "41001", "45001"]) {
+    for (const cp of ["28001", "08001", "41001", "45001", "50001", "02001", "13001", "48001"]) {
       expect(leadSchema.safeParse({ ...validBase, codigo_postal: cp }).success).toBe(false);
     }
     expect(leadSchema.safeParse({ ...validBase, consentimiento: false }).success).toBe(false);
