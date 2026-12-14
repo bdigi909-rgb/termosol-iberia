@@ -37,7 +37,7 @@ export function SiteFooter() {
 
         <div className="space-y-2">
           <p className="text-sm font-semibold">Aislamiento de desván por provincia</p>
-          <ul className="space-y-1.5 text-sm text-navy-foreground/80">
+          <ul className="grid grid-cols-1 gap-x-6 gap-y-1.5 text-sm text-navy-foreground/80 sm:grid-cols-2 lg:grid-cols-1">
             {PROVINCE_LIST.map((province) => (
               <li key={province.slug}>
                 <a href={`/${province.slug}`} className="hover:text-navy-foreground hover:underline">

@@ -5,6 +5,7 @@ import { LeadForm } from "@/components/LeadForm";
 import { Photo } from "@/components/Photo";
 import { calculateEstimatedKwh, type CalculatorState } from "@/lib/calculator";
 import type { ProvinceContent } from "@/lib/provinces";
+import { SERVED_AREA_TEXT } from "@/lib/lead";
 
 const STEPS = [
   "Estudio gratuito: comprobamos tu zona climática, el año de construcción y el acceso al desván.",
@@ -120,7 +121,7 @@ export function ProvincePage({ province }: { province: ProvinceContent }) {
           </ul>
           <p className="mt-4 flex items-start gap-2 text-sm text-muted-foreground">
             <Check className="mt-0.5 h-4 w-4 shrink-0 text-leaf" aria-hidden="true" />
-            Atendemos toda la provincia de {province.name}, el resto de Castilla y León, La Rioja, Navarra, Álava, Huesca, Teruel, Cuenca y Guadalajara.
+            Atendemos todos los municipios de {province.name}. Nuestra zona de trabajo: {SERVED_AREA_TEXT}.
           </p>
         </div>
       </section>
