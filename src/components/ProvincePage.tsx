@@ -120,7 +120,7 @@ export function ProvincePage({ province }: { province: ProvinceContent }) {
           </ul>
           <p className="mt-4 flex items-start gap-2 text-sm text-muted-foreground">
             <Check className="mt-0.5 h-4 w-4 shrink-0 text-leaf" aria-hidden="true" />
-            Atendemos toda la provincia de {province.name} y el resto de Castilla y León.
+            Atendemos toda la provincia de {province.name}, el resto de Castilla y León, La Rioja, Navarra, Álava, Huesca, Teruel, Cuenca y Guadalajara.
           </p>
         </div>
       </section>

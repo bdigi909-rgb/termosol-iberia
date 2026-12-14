@@ -5,12 +5,12 @@ export const FAQ_ITEMS = [
   {
     question: "¿Qué viviendas son elegibles?",
     answer:
-      "Viviendas privadas existentes en Castilla y León (zonas climáticas D y E) con una buhardilla, desván o bajocubierta no habitable y accesible.",
+      "Viviendas privadas existentes en nuestra zona de trabajo (zonas climáticas D y E) con una buhardilla, desván o bajocubierta no habitable y accesible.",
   },
   {
     question: "¿En qué zona trabajáis?",
     answer:
-      "En las nueve provincias de Castilla y León: Ávila, Burgos, León, Palencia, Salamanca, Segovia, Soria, Valladolid y Zamora. De momento no atendemos viviendas de otras comunidades.",
+      "En Castilla y León (Ávila, Burgos, León, Palencia, Salamanca, Segovia, Soria, Valladolid y Zamora), La Rioja, Navarra, Álava, Huesca, Teruel, Cuenca y Guadalajara. De momento no atendemos viviendas de otras provincias.",
   },
   {
     question: "¿Qué es un CAE?",

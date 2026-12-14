@@ -8,7 +8,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Photo } from "@/components/Photo";
 
-// Castilla y León: todas las provincias están en zona climática D o E.
+// Todas las provincias atendidas están en zona climática D o E.
 const ZONES: ClimateZone[] = ["D", "E"];
 const YEAR_BANDS: { id: YearBand; label: string }[] = [
   { id: "pre1978", label: "Hasta 1978" },

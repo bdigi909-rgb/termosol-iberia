@@ -374,6 +374,9 @@ export function LeadForm({ calculatorState }: { calculatorState: CalculatorState
               >
                 {isSubmitting ? "Enviando..." : "Quiero que me llamen"}
               </Button>
+              <p className="text-center text-xs font-semibold text-navy">
+                Estudio de la vivienda y de las ayudas gratis y sin compromiso.
+              </p>
               <Button
                 type="button"
                 variant="link"
