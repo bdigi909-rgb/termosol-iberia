@@ -24,10 +24,16 @@ export const BUSINESS_JSON_LD = {
   email: "contacto@termosoliberia.es",
   telephone: "+34 930 414 220",
   description:
-    "Aislamiento insuflado de desvanes y buhardillas no habitables en viviendas de Castilla y León, financiado con Certificados de Ahorro Energético (CAE).",
-  areaServed: {
-    "@type": "AdministrativeArea",
-    name: "Castilla y León",
-  },
+    "Aislamiento insuflado de desvanes y buhardillas no habitables en viviendas de Castilla y León, La Rioja, Navarra, Álava, Aragón (Huesca y Teruel) y Castilla-La Mancha (Cuenca y Guadalajara), financiado con Certificados de Ahorro Energético (CAE).",
+  areaServed: [
+    "Castilla y León",
+    "La Rioja",
+    "Navarra",
+    "Álava",
+    "Huesca",
+    "Teruel",
+    "Cuenca",
+    "Guadalajara",
+  ].map((name) => ({ "@type": "AdministrativeArea", name })),
   sameAs: ["https://www.instagram.com/termosoliberia/"],
 };

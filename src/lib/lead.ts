@@ -1,8 +1,9 @@
 import { z } from "zod";
 import type { CalculatorState, YearBand } from "@/lib/calculator";
 
-/** Provincias atendidas (Castilla y León) y el prefijo de su código postal. */
+/** Provincias atendidas y el prefijo de su código postal (todas en zona climática D o E). */
 export const SERVED_PROVINCES: Record<string, string> = {
+  // Castilla y León
   "05": "Ávila",
   "09": "Burgos",
   "24": "León",
@@ -12,7 +13,19 @@ export const SERVED_PROVINCES: Record<string, string> = {
   "42": "Soria",
   "47": "Valladolid",
   "49": "Zamora",
+  // Ampliación dic. 2026
+  "26": "La Rioja",
+  "31": "Navarra",
+  "01": "Álava",
+  "22": "Huesca",
+  "44": "Teruel",
+  "16": "Cuenca",
+  "19": "Guadalajara",
 };
+
+/** Texto único de la zona de trabajo, reutilizado en la web y en los errores del formulario. */
+export const SERVED_AREA_TEXT =
+  "Castilla y León (las nueve provincias), La Rioja, Navarra, Álava, Huesca, Teruel, Cuenca y Guadalajara";
 
 export function isServedPostalCode(value: string): boolean {
   return /^\d{5}$/.test(value) && value.slice(0, 2) in SERVED_PROVINCES;
@@ -41,7 +54,7 @@ export const contactSchema = z.object({
     .regex(/^\d{5}$/, "Introduce un código postal de 5 dígitos.")
     .refine(
       (value) => isServedPostalCode(value),
-      "Por ahora solo trabajamos en Castilla y León (Ávila, Burgos, León, Palencia, Salamanca, Segovia, Soria, Valladolid y Zamora).",
+      `Por ahora solo trabajamos en ${SERVED_AREA_TEXT}.`,
     ),
   // El cahier des charges pide la localidad exacta: la altitud puede cambiar la zona climática.
   municipio: z
