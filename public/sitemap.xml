@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.termosoliberia.es/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -28,6 +28,61 @@
   <url>
     <loc>https://www.termosoliberia.es/aislamiento-desvan-palencia</loc>
     <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.termosoliberia.es/aislamiento-desvan-avila</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.termosoliberia.es/aislamiento-desvan-segovia</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.termosoliberia.es/aislamiento-desvan-soria</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.termosoliberia.es/aislamiento-desvan-zamora</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.termosoliberia.es/aislamiento-desvan-la-rioja</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.termosoliberia.es/aislamiento-desvan-navarra</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.termosoliberia.es/aislamiento-desvan-alava</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.termosoliberia.es/aislamiento-desvan-huesca</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.termosoliberia.es/aislamiento-desvan-teruel</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.termosoliberia.es/aislamiento-desvan-cuenca</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.termosoliberia.es/aislamiento-desvan-guadalajara</loc>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
