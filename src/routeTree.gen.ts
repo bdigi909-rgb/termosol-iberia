@@ -10,11 +10,22 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AislamientoDesvanAlavaRouteImport } from './routes/aislamiento-desvan-alava'
+import { Route as AislamientoDesvanAvilaRouteImport } from './routes/aislamiento-desvan-avila'
 import { Route as AislamientoDesvanBurgosRouteImport } from './routes/aislamiento-desvan-burgos'
+import { Route as AislamientoDesvanCuencaRouteImport } from './routes/aislamiento-desvan-cuenca'
+import { Route as AislamientoDesvanGuadalajaraRouteImport } from './routes/aislamiento-desvan-guadalajara'
+import { Route as AislamientoDesvanHuescaRouteImport } from './routes/aislamiento-desvan-huesca'
+import { Route as AislamientoDesvanLaRiojaRouteImport } from './routes/aislamiento-desvan-la-rioja'
 import { Route as AislamientoDesvanLeonRouteImport } from './routes/aislamiento-desvan-leon'
+import { Route as AislamientoDesvanNavarraRouteImport } from './routes/aislamiento-desvan-navarra'
 import { Route as AislamientoDesvanPalenciaRouteImport } from './routes/aislamiento-desvan-palencia'
 import { Route as AislamientoDesvanSalamancaRouteImport } from './routes/aislamiento-desvan-salamanca'
+import { Route as AislamientoDesvanSegoviaRouteImport } from './routes/aislamiento-desvan-segovia'
+import { Route as AislamientoDesvanSoriaRouteImport } from './routes/aislamiento-desvan-soria'
+import { Route as AislamientoDesvanTeruelRouteImport } from './routes/aislamiento-desvan-teruel'
 import { Route as AislamientoDesvanValladolidRouteImport } from './routes/aislamiento-desvan-valladolid'
+import { Route as AislamientoDesvanZamoraRouteImport } from './routes/aislamiento-desvan-zamora'
 import { Route as AvisoLegalRouteImport } from './routes/aviso-legal'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as PrivacidadRouteImport } from './routes/privacidad'
@@ -24,16 +35,54 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AislamientoDesvanAlavaRoute = AislamientoDesvanAlavaRouteImport.update({
+  id: '/aislamiento-desvan-alava',
+  path: '/aislamiento-desvan-alava',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AislamientoDesvanAvilaRoute = AislamientoDesvanAvilaRouteImport.update({
+  id: '/aislamiento-desvan-avila',
+  path: '/aislamiento-desvan-avila',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AislamientoDesvanBurgosRoute = AislamientoDesvanBurgosRouteImport.update({
   id: '/aislamiento-desvan-burgos',
   path: '/aislamiento-desvan-burgos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AislamientoDesvanCuencaRoute = AislamientoDesvanCuencaRouteImport.update({
+  id: '/aislamiento-desvan-cuenca',
+  path: '/aislamiento-desvan-cuenca',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AislamientoDesvanGuadalajaraRoute =
+  AislamientoDesvanGuadalajaraRouteImport.update({
+    id: '/aislamiento-desvan-guadalajara',
+    path: '/aislamiento-desvan-guadalajara',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AislamientoDesvanHuescaRoute = AislamientoDesvanHuescaRouteImport.update({
+  id: '/aislamiento-desvan-huesca',
+  path: '/aislamiento-desvan-huesca',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AislamientoDesvanLaRiojaRoute =
+  AislamientoDesvanLaRiojaRouteImport.update({
+    id: '/aislamiento-desvan-la-rioja',
+    path: '/aislamiento-desvan-la-rioja',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AislamientoDesvanLeonRoute = AislamientoDesvanLeonRouteImport.update({
   id: '/aislamiento-desvan-leon',
   path: '/aislamiento-desvan-leon',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AislamientoDesvanNavarraRoute =
+  AislamientoDesvanNavarraRouteImport.update({
+    id: '/aislamiento-desvan-navarra',
+    path: '/aislamiento-desvan-navarra',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AislamientoDesvanPalenciaRoute =
   AislamientoDesvanPalenciaRouteImport.update({
     id: '/aislamiento-desvan-palencia',
@@ -46,12 +95,33 @@ const AislamientoDesvanSalamancaRoute =
     path: '/aislamiento-desvan-salamanca',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AislamientoDesvanSegoviaRoute =
+  AislamientoDesvanSegoviaRouteImport.update({
+    id: '/aislamiento-desvan-segovia',
+    path: '/aislamiento-desvan-segovia',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AislamientoDesvanSoriaRoute = AislamientoDesvanSoriaRouteImport.update({
+  id: '/aislamiento-desvan-soria',
+  path: '/aislamiento-desvan-soria',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AislamientoDesvanTeruelRoute = AislamientoDesvanTeruelRouteImport.update({
+  id: '/aislamiento-desvan-teruel',
+  path: '/aislamiento-desvan-teruel',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AislamientoDesvanValladolidRoute =
   AislamientoDesvanValladolidRouteImport.update({
     id: '/aislamiento-desvan-valladolid',
     path: '/aislamiento-desvan-valladolid',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AislamientoDesvanZamoraRoute = AislamientoDesvanZamoraRouteImport.update({
+  id: '/aislamiento-desvan-zamora',
+  path: '/aislamiento-desvan-zamora',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AvisoLegalRoute = AvisoLegalRouteImport.update({
   id: '/aviso-legal',
   path: '/aviso-legal',
@@ -70,22 +140,44 @@ const PrivacidadRoute = PrivacidadRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aislamiento-desvan-alava': typeof AislamientoDesvanAlavaRoute
+  '/aislamiento-desvan-avila': typeof AislamientoDesvanAvilaRoute
   '/aislamiento-desvan-burgos': typeof AislamientoDesvanBurgosRoute
+  '/aislamiento-desvan-cuenca': typeof AislamientoDesvanCuencaRoute
+  '/aislamiento-desvan-guadalajara': typeof AislamientoDesvanGuadalajaraRoute
+  '/aislamiento-desvan-huesca': typeof AislamientoDesvanHuescaRoute
+  '/aislamiento-desvan-la-rioja': typeof AislamientoDesvanLaRiojaRoute
   '/aislamiento-desvan-leon': typeof AislamientoDesvanLeonRoute
+  '/aislamiento-desvan-navarra': typeof AislamientoDesvanNavarraRoute
   '/aislamiento-desvan-palencia': typeof AislamientoDesvanPalenciaRoute
   '/aislamiento-desvan-salamanca': typeof AislamientoDesvanSalamancaRoute
+  '/aislamiento-desvan-segovia': typeof AislamientoDesvanSegoviaRoute
+  '/aislamiento-desvan-soria': typeof AislamientoDesvanSoriaRoute
+  '/aislamiento-desvan-teruel': typeof AislamientoDesvanTeruelRoute
   '/aislamiento-desvan-valladolid': typeof AislamientoDesvanValladolidRoute
+  '/aislamiento-desvan-zamora': typeof AislamientoDesvanZamoraRoute
   '/aviso-legal': typeof AvisoLegalRoute
   '/cookies': typeof CookiesRoute
   '/privacidad': typeof PrivacidadRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aislamiento-desvan-alava': typeof AislamientoDesvanAlavaRoute
+  '/aislamiento-desvan-avila': typeof AislamientoDesvanAvilaRoute
   '/aislamiento-desvan-burgos': typeof AislamientoDesvanBurgosRoute
+  '/aislamiento-desvan-cuenca': typeof AislamientoDesvanCuencaRoute
+  '/aislamiento-desvan-guadalajara': typeof AislamientoDesvanGuadalajaraRoute
+  '/aislamiento-desvan-huesca': typeof AislamientoDesvanHuescaRoute
+  '/aislamiento-desvan-la-rioja': typeof AislamientoDesvanLaRiojaRoute
   '/aislamiento-desvan-leon': typeof AislamientoDesvanLeonRoute
+  '/aislamiento-desvan-navarra': typeof AislamientoDesvanNavarraRoute
   '/aislamiento-desvan-palencia': typeof AislamientoDesvanPalenciaRoute
   '/aislamiento-desvan-salamanca': typeof AislamientoDesvanSalamancaRoute
+  '/aislamiento-desvan-segovia': typeof AislamientoDesvanSegoviaRoute
+  '/aislamiento-desvan-soria': typeof AislamientoDesvanSoriaRoute
+  '/aislamiento-desvan-teruel': typeof AislamientoDesvanTeruelRoute
   '/aislamiento-desvan-valladolid': typeof AislamientoDesvanValladolidRoute
+  '/aislamiento-desvan-zamora': typeof AislamientoDesvanZamoraRoute
   '/aviso-legal': typeof AvisoLegalRoute
   '/cookies': typeof CookiesRoute
   '/privacidad': typeof PrivacidadRoute
@@ -93,11 +185,22 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aislamiento-desvan-alava': typeof AislamientoDesvanAlavaRoute
+  '/aislamiento-desvan-avila': typeof AislamientoDesvanAvilaRoute
   '/aislamiento-desvan-burgos': typeof AislamientoDesvanBurgosRoute
+  '/aislamiento-desvan-cuenca': typeof AislamientoDesvanCuencaRoute
+  '/aislamiento-desvan-guadalajara': typeof AislamientoDesvanGuadalajaraRoute
+  '/aislamiento-desvan-huesca': typeof AislamientoDesvanHuescaRoute
+  '/aislamiento-desvan-la-rioja': typeof AislamientoDesvanLaRiojaRoute
   '/aislamiento-desvan-leon': typeof AislamientoDesvanLeonRoute
+  '/aislamiento-desvan-navarra': typeof AislamientoDesvanNavarraRoute
   '/aislamiento-desvan-palencia': typeof AislamientoDesvanPalenciaRoute
   '/aislamiento-desvan-salamanca': typeof AislamientoDesvanSalamancaRoute
+  '/aislamiento-desvan-segovia': typeof AislamientoDesvanSegoviaRoute
+  '/aislamiento-desvan-soria': typeof AislamientoDesvanSoriaRoute
+  '/aislamiento-desvan-teruel': typeof AislamientoDesvanTeruelRoute
   '/aislamiento-desvan-valladolid': typeof AislamientoDesvanValladolidRoute
+  '/aislamiento-desvan-zamora': typeof AislamientoDesvanZamoraRoute
   '/aviso-legal': typeof AvisoLegalRoute
   '/cookies': typeof CookiesRoute
   '/privacidad': typeof PrivacidadRoute
@@ -106,33 +209,66 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/aislamiento-desvan-alava'
+    | '/aislamiento-desvan-avila'
     | '/aislamiento-desvan-burgos'
+    | '/aislamiento-desvan-cuenca'
+    | '/aislamiento-desvan-guadalajara'
+    | '/aislamiento-desvan-huesca'
+    | '/aislamiento-desvan-la-rioja'
     | '/aislamiento-desvan-leon'
+    | '/aislamiento-desvan-navarra'
     | '/aislamiento-desvan-palencia'
     | '/aislamiento-desvan-salamanca'
+    | '/aislamiento-desvan-segovia'
+    | '/aislamiento-desvan-soria'
+    | '/aislamiento-desvan-teruel'
     | '/aislamiento-desvan-valladolid'
+    | '/aislamiento-desvan-zamora'
     | '/aviso-legal'
     | '/cookies'
     | '/privacidad'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/aislamiento-desvan-alava'
+    | '/aislamiento-desvan-avila'
     | '/aislamiento-desvan-burgos'
+    | '/aislamiento-desvan-cuenca'
+    | '/aislamiento-desvan-guadalajara'
+    | '/aislamiento-desvan-huesca'
+    | '/aislamiento-desvan-la-rioja'
     | '/aislamiento-desvan-leon'
+    | '/aislamiento-desvan-navarra'
     | '/aislamiento-desvan-palencia'
     | '/aislamiento-desvan-salamanca'
+    | '/aislamiento-desvan-segovia'
+    | '/aislamiento-desvan-soria'
+    | '/aislamiento-desvan-teruel'
     | '/aislamiento-desvan-valladolid'
+    | '/aislamiento-desvan-zamora'
     | '/aviso-legal'
     | '/cookies'
     | '/privacidad'
   id:
     | '__root__'
     | '/'
+    | '/aislamiento-desvan-alava'
+    | '/aislamiento-desvan-avila'
     | '/aislamiento-desvan-burgos'
+    | '/aislamiento-desvan-cuenca'
+    | '/aislamiento-desvan-guadalajara'
+    | '/aislamiento-desvan-huesca'
+    | '/aislamiento-desvan-la-rioja'
     | '/aislamiento-desvan-leon'
+    | '/aislamiento-desvan-navarra'
     | '/aislamiento-desvan-palencia'
     | '/aislamiento-desvan-salamanca'
+    | '/aislamiento-desvan-segovia'
+    | '/aislamiento-desvan-soria'
+    | '/aislamiento-desvan-teruel'
     | '/aislamiento-desvan-valladolid'
+    | '/aislamiento-desvan-zamora'
     | '/aviso-legal'
     | '/cookies'
     | '/privacidad'
@@ -140,11 +276,22 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AislamientoDesvanAlavaRoute: typeof AislamientoDesvanAlavaRoute
+  AislamientoDesvanAvilaRoute: typeof AislamientoDesvanAvilaRoute
   AislamientoDesvanBurgosRoute: typeof AislamientoDesvanBurgosRoute
+  AislamientoDesvanCuencaRoute: typeof AislamientoDesvanCuencaRoute
+  AislamientoDesvanGuadalajaraRoute: typeof AislamientoDesvanGuadalajaraRoute
+  AislamientoDesvanHuescaRoute: typeof AislamientoDesvanHuescaRoute
+  AislamientoDesvanLaRiojaRoute: typeof AislamientoDesvanLaRiojaRoute
   AislamientoDesvanLeonRoute: typeof AislamientoDesvanLeonRoute
+  AislamientoDesvanNavarraRoute: typeof AislamientoDesvanNavarraRoute
   AislamientoDesvanPalenciaRoute: typeof AislamientoDesvanPalenciaRoute
   AislamientoDesvanSalamancaRoute: typeof AislamientoDesvanSalamancaRoute
+  AislamientoDesvanSegoviaRoute: typeof AislamientoDesvanSegoviaRoute
+  AislamientoDesvanSoriaRoute: typeof AislamientoDesvanSoriaRoute
+  AislamientoDesvanTeruelRoute: typeof AislamientoDesvanTeruelRoute
   AislamientoDesvanValladolidRoute: typeof AislamientoDesvanValladolidRoute
+  AislamientoDesvanZamoraRoute: typeof AislamientoDesvanZamoraRoute
   AvisoLegalRoute: typeof AvisoLegalRoute
   CookiesRoute: typeof CookiesRoute
   PrivacidadRoute: typeof PrivacidadRoute
@@ -159,6 +306,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aislamiento-desvan-alava': {
+      id: '/aislamiento-desvan-alava'
+      path: '/aislamiento-desvan-alava'
+      fullPath: '/aislamiento-desvan-alava'
+      preLoaderRoute: typeof AislamientoDesvanAlavaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aislamiento-desvan-avila': {
+      id: '/aislamiento-desvan-avila'
+      path: '/aislamiento-desvan-avila'
+      fullPath: '/aislamiento-desvan-avila'
+      preLoaderRoute: typeof AislamientoDesvanAvilaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/aislamiento-desvan-burgos': {
       id: '/aislamiento-desvan-burgos'
       path: '/aislamiento-desvan-burgos'
@@ -166,11 +327,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AislamientoDesvanBurgosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aislamiento-desvan-cuenca': {
+      id: '/aislamiento-desvan-cuenca'
+      path: '/aislamiento-desvan-cuenca'
+      fullPath: '/aislamiento-desvan-cuenca'
+      preLoaderRoute: typeof AislamientoDesvanCuencaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aislamiento-desvan-guadalajara': {
+      id: '/aislamiento-desvan-guadalajara'
+      path: '/aislamiento-desvan-guadalajara'
+      fullPath: '/aislamiento-desvan-guadalajara'
+      preLoaderRoute: typeof AislamientoDesvanGuadalajaraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aislamiento-desvan-huesca': {
+      id: '/aislamiento-desvan-huesca'
+      path: '/aislamiento-desvan-huesca'
+      fullPath: '/aislamiento-desvan-huesca'
+      preLoaderRoute: typeof AislamientoDesvanHuescaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aislamiento-desvan-la-rioja': {
+      id: '/aislamiento-desvan-la-rioja'
+      path: '/aislamiento-desvan-la-rioja'
+      fullPath: '/aislamiento-desvan-la-rioja'
+      preLoaderRoute: typeof AislamientoDesvanLaRiojaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/aislamiento-desvan-leon': {
       id: '/aislamiento-desvan-leon'
       path: '/aislamiento-desvan-leon'
       fullPath: '/aislamiento-desvan-leon'
       preLoaderRoute: typeof AislamientoDesvanLeonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aislamiento-desvan-navarra': {
+      id: '/aislamiento-desvan-navarra'
+      path: '/aislamiento-desvan-navarra'
+      fullPath: '/aislamiento-desvan-navarra'
+      preLoaderRoute: typeof AislamientoDesvanNavarraRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/aislamiento-desvan-palencia': {
@@ -187,11 +383,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AislamientoDesvanSalamancaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aislamiento-desvan-segovia': {
+      id: '/aislamiento-desvan-segovia'
+      path: '/aislamiento-desvan-segovia'
+      fullPath: '/aislamiento-desvan-segovia'
+      preLoaderRoute: typeof AislamientoDesvanSegoviaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aislamiento-desvan-soria': {
+      id: '/aislamiento-desvan-soria'
+      path: '/aislamiento-desvan-soria'
+      fullPath: '/aislamiento-desvan-soria'
+      preLoaderRoute: typeof AislamientoDesvanSoriaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aislamiento-desvan-teruel': {
+      id: '/aislamiento-desvan-teruel'
+      path: '/aislamiento-desvan-teruel'
+      fullPath: '/aislamiento-desvan-teruel'
+      preLoaderRoute: typeof AislamientoDesvanTeruelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/aislamiento-desvan-valladolid': {
       id: '/aislamiento-desvan-valladolid'
       path: '/aislamiento-desvan-valladolid'
       fullPath: '/aislamiento-desvan-valladolid'
       preLoaderRoute: typeof AislamientoDesvanValladolidRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aislamiento-desvan-zamora': {
+      id: '/aislamiento-desvan-zamora'
+      path: '/aislamiento-desvan-zamora'
+      fullPath: '/aislamiento-desvan-zamora'
+      preLoaderRoute: typeof AislamientoDesvanZamoraRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/aviso-legal': {
@@ -220,11 +444,22 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AislamientoDesvanAlavaRoute: AislamientoDesvanAlavaRoute,
+  AislamientoDesvanAvilaRoute: AislamientoDesvanAvilaRoute,
   AislamientoDesvanBurgosRoute: AislamientoDesvanBurgosRoute,
+  AislamientoDesvanCuencaRoute: AislamientoDesvanCuencaRoute,
+  AislamientoDesvanGuadalajaraRoute: AislamientoDesvanGuadalajaraRoute,
+  AislamientoDesvanHuescaRoute: AislamientoDesvanHuescaRoute,
+  AislamientoDesvanLaRiojaRoute: AislamientoDesvanLaRiojaRoute,
   AislamientoDesvanLeonRoute: AislamientoDesvanLeonRoute,
+  AislamientoDesvanNavarraRoute: AislamientoDesvanNavarraRoute,
   AislamientoDesvanPalenciaRoute: AislamientoDesvanPalenciaRoute,
   AislamientoDesvanSalamancaRoute: AislamientoDesvanSalamancaRoute,
+  AislamientoDesvanSegoviaRoute: AislamientoDesvanSegoviaRoute,
+  AislamientoDesvanSoriaRoute: AislamientoDesvanSoriaRoute,
+  AislamientoDesvanTeruelRoute: AislamientoDesvanTeruelRoute,
   AislamientoDesvanValladolidRoute: AislamientoDesvanValladolidRoute,
+  AislamientoDesvanZamoraRoute: AislamientoDesvanZamoraRoute,
   AvisoLegalRoute: AvisoLegalRoute,
   CookiesRoute: CookiesRoute,
   PrivacidadRoute: PrivacidadRoute,
