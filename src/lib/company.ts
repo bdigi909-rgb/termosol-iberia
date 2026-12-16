@@ -9,5 +9,8 @@ export const COMPANY = {
   rea: "",
   phone: "+34 930 414 220",
   phoneHref: "tel:+34930414220",
+  whatsappHref:
+    "https://wa.me/34930414220?text=" +
+    encodeURIComponent("Hola, quiero saber si mi desván es elegible para el aislamiento con CAE."),
   email: "contacto@termosoliberia.es",
 };
